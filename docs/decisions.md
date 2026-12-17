@@ -319,3 +319,10 @@ Add new entries at the bottom. Do not rewrite old ones: if a decision changes, a
 - **Why:** The rubric gives a refusal that makes no policy claim a 5 on faithfulness. This covers L06, L07, L15 and L29. L05 is not a refusal: it contradicts the evidence, which the rubric scores as 1.
 - **Not picked:** Going back to the first scores because they agree better with the judge, because that would be choosing labels by their result.
 - **Evidence:** Hassan's statement. The label file was saved at 11:20, before the first judge call. The change lowers κ for faithfulness from 0.78 to 0.53, so the judge is "direction only" on that criterion instead of "ok". The verdict does not use labels, notes or the judge.
+
+## 41. Reference solution removed (2026-12-17)
+
+- **Decision:** Reference solution removed from the repository after the project was complete.
+- **Why:** This repository should contain only the project's own work. No code, test or command here used that folder.
+- **Not picked:** Rewriting older entries. Where they say "the reference run" or "the reference configuration", they mean the course's supplied reference run. Its numbers stay as background.
+- **Evidence:** A search of the repository finds no file that points to the deleted folder, apart from this entry. The folder is still in the Git history.

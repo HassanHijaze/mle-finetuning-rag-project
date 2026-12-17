@@ -22,6 +22,7 @@ What I added:
 - **Fair controls:** the citation fix on both sides, (c) and (e), and a few-shot version, (f), that needs no training.
 - **Five training seeds** instead of one, so that luck is visible.
 - **A decision rule fixed before any results,** so that the verdict could not be adjusted afterwards.
+- The plan, stress set, reference answers and decision rule are in tag `plan-frozen` (commit 4d26a2a, 2026-12-17), committed before the first model run.
 - **Extra checks:** an LLM judge compared with my 30 blind labels (κ from 0.53 to 1.00), and a test of whether training damaged general skills.
 
 Built with Claude Code as a pair programmer. Every choice is in the [decisions log](docs/decisions.md).
