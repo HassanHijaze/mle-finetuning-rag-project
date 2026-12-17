@@ -1,0 +1,77 @@
+{
+  "cases.json": [
+    {
+      "k": 1,
+      "cases": 10,
+      "recall": 1.0,
+      "hit": 1.0,
+      "mrr": 1.0,
+      "context_precision": 1.0,
+      "missed": {}
+    },
+    {
+      "k": 3,
+      "cases": 10,
+      "recall": 1.0,
+      "hit": 1.0,
+      "mrr": 1.0,
+      "context_precision": 0.6666666666666666,
+      "missed": {}
+    },
+    {
+      "k": 5,
+      "cases": 10,
+      "recall": 1.0,
+      "hit": 1.0,
+      "mrr": 1.0,
+      "context_precision": 0.5,
+      "missed": {}
+    }
+  ],
+  "stress.json": [
+    {
+      "k": 1,
+      "cases": 11,
+      "recall": 0.7727272727272727,
+      "hit": 0.9090909090909091,
+      "mrr": 0.9090909090909091,
+      "context_precision": 0.9090909090909091,
+      "missed": {
+        "stress-debug-file-code": [
+          "incidents"
+        ],
+        "stress-locked-out-and-quit": [
+          "account-security"
+        ],
+        "stress-return-card-details": [
+          "account-security"
+        ],
+        "stress-downtime-and-hold": [
+          "subscriptions"
+        ]
+      }
+    },
+    {
+      "k": 3,
+      "cases": 11,
+      "recall": 0.9545454545454546,
+      "hit": 1.0,
+      "mrr": 0.9545454545454546,
+      "context_precision": 0.6363636363636364,
+      "missed": {
+        "stress-locked-out-and-quit": [
+          "account-security"
+        ]
+      }
+    },
+    {
+      "k": 5,
+      "cases": 11,
+      "recall": 1.0,
+      "hit": 1.0,
+      "mrr": 0.9545454545454546,
+      "context_precision": 0.5454545454545454,
+      "missed": {}
+    }
+  ]
+}

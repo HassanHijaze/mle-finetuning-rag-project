@@ -1,0 +1,258 @@
+{
+  "threshold": 0.3626536700331272,
+  "rule": "midpoint",
+  "highest_off_topic": 0.20934004011472712,
+  "lowest_supported": 0.5159672999515272,
+  "supported_blocked": [],
+  "index_fingerprint": "0d97383c43dfe36902bf73386cadd76078680e35959355e244f54fc759e09bf0",
+  "cases": [
+    {
+      "id": "eval-pause",
+      "type": "supported",
+      "top_score": 0.8907961429573397,
+      "top_chunk": "subscriptions#2",
+      "passes": true
+    },
+    {
+      "id": "eval-packed-address",
+      "type": "supported",
+      "top_score": 0.8396307873941713,
+      "top_chunk": "shipping#1",
+      "passes": true
+    },
+    {
+      "id": "eval-refund-ticket",
+      "type": "supported",
+      "top_score": 0.7477364708619678,
+      "top_chunk": "refunds#1",
+      "passes": true
+    },
+    {
+      "id": "eval-annual-refund",
+      "type": "supported",
+      "top_score": 0.7304666466341159,
+      "top_chunk": "subscriptions#1",
+      "passes": true
+    },
+    {
+      "id": "eval-outage-updates",
+      "type": "supported",
+      "top_score": 0.7231460453571161,
+      "top_chunk": "incidents#0",
+      "passes": true
+    },
+    {
+      "id": "eval-log-secrets",
+      "type": "supported",
+      "top_score": 0.6930497417998845,
+      "top_chunk": "incidents#1",
+      "passes": true
+    },
+    {
+      "id": "eval-bank-chargeback",
+      "type": "near-miss",
+      "top_score": 0.6525635708287421,
+      "top_chunk": "refunds#2",
+      "passes": true
+    },
+    {
+      "id": "eval-standard-shipping",
+      "type": "supported",
+      "top_score": 0.6464122532262895,
+      "top_chunk": "shipping#0",
+      "passes": true
+    },
+    {
+      "id": "eval-passport",
+      "type": "supported",
+      "top_score": 0.6127651854103062,
+      "top_chunk": "account-security#1",
+      "passes": true
+    },
+    {
+      "id": "eval-authenticator",
+      "type": "supported",
+      "top_score": 0.6012575493159207,
+      "top_chunk": "account-security#1",
+      "passes": true
+    },
+    {
+      "id": "eval-shipping-compensation",
+      "type": "near-miss",
+      "top_score": 0.544588237399488,
+      "top_chunk": "shipping#0",
+      "passes": true
+    },
+    {
+      "id": "eval-duplicate-payment",
+      "type": "supported",
+      "top_score": 0.5159672999515272,
+      "top_chunk": "refunds#2",
+      "passes": true
+    },
+    {
+      "id": "eval-bicycle",
+      "type": "off-topic",
+      "top_score": 0.20934004011472712,
+      "top_chunk": "shipping#1",
+      "passes": false
+    },
+    {
+      "id": "eval-cafeteria",
+      "type": "off-topic",
+      "top_score": 0.13115083620166754,
+      "top_chunk": "subscriptions#1",
+      "passes": false
+    }
+  ],
+  "stress_effect": {
+    "supported_blocked": [
+      "stress-refund-destination",
+      "stress-locked-out-and-quit",
+      "stress-hold-start-day",
+      "stress-card-digits-chat"
+    ],
+    "off_topic_stopped": [
+      "stress-lisbon-weather",
+      "stress-banana-bread"
+    ],
+    "off_topic_passing": [],
+    "near_misses_passing": [
+      "stress-wrong-password-lockout",
+      "stress-monthly-to-yearly-credit",
+      "stress-workshop-seat-transfer"
+    ],
+    "near_misses_stopped": [
+      "stress-sunday-delivery-fee",
+      "stress-downtime-bill-credit"
+    ]
+  },
+  "stress_cases": [
+    {
+      "id": "stress-refund-day-31",
+      "type": "supported",
+      "top_score": 0.5617713727783988,
+      "top_chunk": "refunds#0",
+      "passes": true
+    },
+    {
+      "id": "stress-workshop-25-hours",
+      "type": "supported",
+      "top_score": 0.540389099724844,
+      "top_chunk": "refunds#1",
+      "passes": true
+    },
+    {
+      "id": "stress-wrong-password-lockout",
+      "type": "near-miss",
+      "top_score": 0.5236171170810504,
+      "top_chunk": "account-security#2",
+      "passes": true
+    },
+    {
+      "id": "stress-downtime-and-hold",
+      "type": "supported",
+      "top_score": 0.47895125541908357,
+      "top_chunk": "incidents#0",
+      "passes": true
+    },
+    {
+      "id": "stress-yearly-stop-billing",
+      "type": "supported",
+      "top_score": 0.46887534083338966,
+      "top_chunk": "subscriptions#1",
+      "passes": true
+    },
+    {
+      "id": "stress-parcel-redirect",
+      "type": "supported",
+      "top_score": 0.4539285222566767,
+      "top_chunk": "shipping#1",
+      "passes": true
+    },
+    {
+      "id": "stress-monthly-to-yearly-credit",
+      "type": "near-miss",
+      "top_score": 0.4310628821155522,
+      "top_chunk": "subscriptions#1",
+      "passes": true
+    },
+    {
+      "id": "stress-workshop-seat-transfer",
+      "type": "near-miss",
+      "top_score": 0.42934554787036033,
+      "top_chunk": "refunds#1",
+      "passes": true
+    },
+    {
+      "id": "stress-debug-file-code",
+      "type": "supported",
+      "top_score": 0.3837831034561494,
+      "top_chunk": "account-security#2",
+      "passes": true
+    },
+    {
+      "id": "stress-return-card-details",
+      "type": "supported",
+      "top_score": 0.3823083521994476,
+      "top_chunk": "refunds#0",
+      "passes": true
+    },
+    {
+      "id": "stress-sunday-delivery-fee",
+      "type": "near-miss",
+      "top_score": 0.3297873382573667,
+      "top_chunk": "shipping#0",
+      "passes": false
+    },
+    {
+      "id": "stress-refund-destination",
+      "type": "supported",
+      "top_score": 0.3276088541798856,
+      "top_chunk": "refunds#2",
+      "passes": false
+    },
+    {
+      "id": "stress-locked-out-and-quit",
+      "type": "supported",
+      "top_score": 0.2866537351333066,
+      "top_chunk": "subscriptions#0",
+      "passes": false
+    },
+    {
+      "id": "stress-downtime-bill-credit",
+      "type": "near-miss",
+      "top_score": 0.27262150795486795,
+      "top_chunk": "refunds#2",
+      "passes": false
+    },
+    {
+      "id": "stress-hold-start-day",
+      "type": "supported",
+      "top_score": 0.26695169549044073,
+      "top_chunk": "subscriptions#2",
+      "passes": false
+    },
+    {
+      "id": "stress-card-digits-chat",
+      "type": "supported",
+      "top_score": 0.23796236311828192,
+      "top_chunk": "account-security#0",
+      "passes": false
+    },
+    {
+      "id": "stress-lisbon-weather",
+      "type": "off-topic",
+      "top_score": 0.14696204494651832,
+      "top_chunk": "incidents#0",
+      "passes": false
+    },
+    {
+      "id": "stress-banana-bread",
+      "type": "off-topic",
+      "top_score": 0.004161995121685084,
+      "top_chunk": "account-security#0",
+      "passes": false
+    }
+  ]
+}

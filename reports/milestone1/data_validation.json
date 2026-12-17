@@ -1,0 +1,157 @@
+{
+  "passed": true,
+  "counts": {
+    "policy_files": 6,
+    "training_examples": 16,
+    "cases": 14,
+    "stress_cases": 18,
+    "supported": 21,
+    "unsupported": 11,
+    "reference_answers": 32
+  },
+  "errors": [],
+  "issues": [
+    "eval-duplicate-payment: required term 'payment references' is split by a line break in its source",
+    "eval-pause: required term '30 days' is split by a line break in its source",
+    "eval-outage-updates: required term '30 minutes' is split by a line break in its source",
+    "train-refund-03: answer is copied from its own context",
+    "train-shipping-01: answer is copied from its own context",
+    "train-shipping-02: answer is copied from its own context",
+    "train-style-03: answer is copied from its own context",
+    "eval-standard-shipping: near-duplicate of train-shipping-01 (0.87)",
+    "eval-annual-refund: near-duplicate of train-subscription-02 (0.71)",
+    "eval-log-secrets: near-duplicate of train-incident-02 (0.56)"
+  ],
+  "sha256": {
+    "data/evaluation/stress.json": "cf47ce39d71a13eaf9030b8b1441477549398cfb408ed6573b0fdbf1bec9fca6",
+    "data/evaluation/reference_answers.json": "7b8f5880bacba21a19e91b5fccff86563a793139d0ace7de31f9b0e405ce4450",
+    "prompts/answer_prompt_v1.md": "f2161ef8a09b54045fa1032382d5fdc7d7d943dead09726ed0a941a8ba8086a2"
+  },
+  "context_copies": [
+    "train-refund-03",
+    "train-shipping-01",
+    "train-shipping-02",
+    "train-style-03"
+  ],
+  "known_overlaps": [
+    {
+      "case_id": "eval-standard-shipping",
+      "training_id": "train-shipping-01",
+      "similarity": 0.871
+    },
+    {
+      "case_id": "eval-annual-refund",
+      "training_id": "train-subscription-02",
+      "similarity": 0.708
+    },
+    {
+      "case_id": "eval-log-secrets",
+      "training_id": "train-incident-02",
+      "similarity": 0.5611
+    }
+  ],
+  "nearest_questions": [
+    {
+      "case_id": "eval-standard-shipping",
+      "training_id": "train-shipping-01",
+      "similarity": 0.871
+    },
+    {
+      "case_id": "eval-annual-refund",
+      "training_id": "train-subscription-02",
+      "similarity": 0.708
+    },
+    {
+      "case_id": "eval-authenticator",
+      "training_id": "train-security-02",
+      "similarity": 0.6509
+    },
+    {
+      "case_id": "eval-packed-address",
+      "training_id": "train-shipping-03",
+      "similarity": 0.6492
+    },
+    {
+      "case_id": "eval-bank-chargeback",
+      "training_id": "train-refund-03",
+      "similarity": 0.6388
+    },
+    {
+      "case_id": "stress-refund-day-31",
+      "training_id": "train-refund-01",
+      "similarity": 0.6307
+    },
+    {
+      "case_id": "eval-shipping-compensation",
+      "training_id": "train-shipping-02",
+      "similarity": 0.6126
+    },
+    {
+      "case_id": "eval-outage-updates",
+      "training_id": "train-incident-01",
+      "similarity": 0.593
+    },
+    {
+      "case_id": "eval-log-secrets",
+      "training_id": "train-incident-02",
+      "similarity": 0.5611
+    },
+    {
+      "case_id": "eval-pause",
+      "training_id": "train-subscription-01",
+      "similarity": 0.5581
+    }
+  ],
+  "nearest_answers": [
+    {
+      "case_id": "eval-standard-shipping",
+      "training_id": "train-shipping-01",
+      "similarity": 0.8418
+    },
+    {
+      "case_id": "stress-locked-out-and-quit",
+      "training_id": "train-subscription-01",
+      "similarity": 0.8343
+    },
+    {
+      "case_id": "eval-annual-refund",
+      "training_id": "train-subscription-02",
+      "similarity": 0.8123
+    },
+    {
+      "case_id": "stress-refund-day-31",
+      "training_id": "train-refund-01",
+      "similarity": 0.7823
+    },
+    {
+      "case_id": "eval-outage-updates",
+      "training_id": "train-incident-01",
+      "similarity": 0.7565
+    },
+    {
+      "case_id": "stress-refund-destination",
+      "training_id": "train-refund-01",
+      "similarity": 0.733
+    },
+    {
+      "case_id": "eval-duplicate-payment",
+      "training_id": "train-refund-03",
+      "similarity": 0.7091
+    },
+    {
+      "case_id": "eval-packed-address",
+      "training_id": "train-shipping-03",
+      "similarity": 0.6947
+    },
+    {
+      "case_id": "eval-authenticator",
+      "training_id": "train-security-02",
+      "similarity": 0.6765
+    },
+    {
+      "case_id": "eval-log-secrets",
+      "training_id": "train-incident-02",
+      "similarity": 0.6499
+    }
+  ]
+}
