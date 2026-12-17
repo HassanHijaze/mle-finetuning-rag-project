@@ -1,0 +1,26 @@
+[
+  {
+    "id": "demo-refund-needs",
+    "type": "supported",
+    "question": "What do I have to give you to get a refund for a standard purchase?",
+    "note": "Clearly supported by refunds."
+  },
+  {
+    "id": "demo-month-end",
+    "type": "supported, casual wording",
+    "question": "If I stop my monthly plan today, can I still use it till the month is over?",
+    "note": "Supported by subscriptions."
+  },
+  {
+    "id": "demo-guitar",
+    "type": "off-topic",
+    "question": "Which guitar strings are best for a beginner?",
+    "note": "Nothing to do with Northstar."
+  },
+  {
+    "id": "demo-student-discount",
+    "type": "near-miss",
+    "question": "Do you offer a student discount on the annual subscription?",
+    "note": "The subscription policy says nothing about discounts."
+  }
+]
