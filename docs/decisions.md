@@ -174,3 +174,31 @@ Add new entries at the bottom. Do not rewrite old ones: if a decision changes, a
 - **Why:** Naming both now means a bad seed cannot be swapped out and top-k cannot be picked to suit the results.
 - **Not picked:** Choosing seeds at run time, because nobody could check whether some were dropped. Choosing the best top-k after the retrieval results, because that would tune on the test cases. Top-k 5 for the systems, because the longer evidence would not fit the 256-token prompt limit in the worst case.
 - **Evidence:** Top-k 3 is the default in `.env.example` and was used in the reference run. With three paragraph chunks, the worst-case prompt is already 249 of 256 tokens (decision 18). No run yet.
+
+## 24. One chunk per paragraph, embedded with its title (2026-12-17)
+
+- **Decision:** Each policy paragraph is one chunk with document ID, title, position and text. The embedded text is `title: paragraph`. The model sees only `[source-id] paragraph`, as the prompt file defines. A paragraph over 150 words raises an error.
+- **Why:** The policies are short, and each paragraph covers one rule. The title gives a paragraph its topic when the text alone does not name it.
+- **Not picked:** One chunk per file, because three files would not fit the 256-token prompt limit. Fixed-size chunks with overlap, because they can cut a rule in half. Splitting long paragraphs silently, because no current file needs it.
+- **Evidence:** 6 files give 16 chunks. The choice was made before any scores were seen and was not compared with other options, so it was not tuned on the test cases.
+
+## 25. `response-style.md` stays in the index (2026-12-17)
+
+- **Decision:** Keep `response-style.md` indexed. This settles the open point for Milestone 1 in the plan.
+- **Why:** It does no harm on `cases.json`: its chunks never take a place in the top 3.
+- **Not picked:** Excluding it, because that would change nothing in the results and would move away from the supplied knowledge base without a reason.
+- **Evidence:** `reports/milestone1/response_style.json`: in the top 3 for 0 of 10 supported and 0 of 4 unsupported questions, with a best rank of 4. No expected source is pushed out. Checked on `cases.json` only.
+
+## 26. Threshold value (2026-12-17, applies decision 5)
+
+- **Decision:** The threshold is 0.363, halfway between the highest off-topic score (0.209, `eval-bicycle`) and the lowest supported score (0.516, `eval-duplicate-payment`). The fallback was not needed. The exact value is read from `reports/milestone1/threshold.json`; `MIN_SCORE` in `.env` is not used.
+- **Why:** It follows the rule fixed in decision 5.
+- **Not picked:** Lowering it after seeing `stress.json`, because that would tune on the frozen test set. The default of 0.30 in `.env.example`, because it does not come from our scores.
+- **Evidence:** On `cases.json` no supported case is blocked, both off-topic cases stop and both near-misses pass. On `stress.json`, which was not used to choose, it blocks 4 of 11 supported cases, stops both off-topic cases and lets 3 of 5 near-misses through. The 4 blocked cases count as wrong for every RAG system, so no RAG system can score above 28/32 on decision accuracy or 17/21 on coverage.
+
+## 27. Pinned embedding revision (2026-12-17)
+
+- **Decision:** Embeddings come from `sentence-transformers/all-MiniLM-L6-v2` at revision `1110a243fdf4706b3f48f1d95db1a4f5529b4d41`, on CPU, with normalised vectors. Another model needs its own `EMBEDDING_REVISION`.
+- **Why:** A new model version would change the scores and make the threshold wrong.
+- **Not picked:** The latest version, because results could change without notice. A GPU, because 16 chunks do not need one and small numeric differences could move scores.
+- **Evidence:** It is the revision used in the reference run. `threshold.json` stores a fingerprint of the model and the indexed text, and retrieval stops if they no longer match.

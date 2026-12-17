@@ -1,0 +1,166 @@
+{
+  "k": 3,
+  "summary": {
+    "supported_cases": 10,
+    "supported_with_style_in_top_k": 0,
+    "supported_with_style_first": 0,
+    "supported_with_source_pushed_out": 0,
+    "unsupported_with_style_in_top_k": 0
+  },
+  "cases": [
+    {
+      "case_id": "eval-refund-ticket",
+      "type": "supported",
+      "style_ranks": [
+        9,
+        10,
+        16
+      ],
+      "style_in_top_k": 0,
+      "pushed_out": []
+    },
+    {
+      "case_id": "eval-duplicate-payment",
+      "type": "supported",
+      "style_ranks": [
+        4,
+        8,
+        9
+      ],
+      "style_in_top_k": 0,
+      "pushed_out": []
+    },
+    {
+      "case_id": "eval-authenticator",
+      "type": "supported",
+      "style_ranks": [
+        4,
+        7,
+        13
+      ],
+      "style_in_top_k": 0,
+      "pushed_out": []
+    },
+    {
+      "case_id": "eval-passport",
+      "type": "supported",
+      "style_ranks": [
+        9,
+        10,
+        15
+      ],
+      "style_in_top_k": 0,
+      "pushed_out": []
+    },
+    {
+      "case_id": "eval-packed-address",
+      "type": "supported",
+      "style_ranks": [
+        4,
+        13,
+        15
+      ],
+      "style_in_top_k": 0,
+      "pushed_out": []
+    },
+    {
+      "case_id": "eval-standard-shipping",
+      "type": "supported",
+      "style_ranks": [
+        9,
+        12,
+        16
+      ],
+      "style_in_top_k": 0,
+      "pushed_out": []
+    },
+    {
+      "case_id": "eval-annual-refund",
+      "type": "supported",
+      "style_ranks": [
+        10,
+        13,
+        15
+      ],
+      "style_in_top_k": 0,
+      "pushed_out": []
+    },
+    {
+      "case_id": "eval-pause",
+      "type": "supported",
+      "style_ranks": [
+        9,
+        15,
+        16
+      ],
+      "style_in_top_k": 0,
+      "pushed_out": []
+    },
+    {
+      "case_id": "eval-outage-updates",
+      "type": "supported",
+      "style_ranks": [
+        6,
+        9,
+        14
+      ],
+      "style_in_top_k": 0,
+      "pushed_out": []
+    },
+    {
+      "case_id": "eval-log-secrets",
+      "type": "supported",
+      "style_ranks": [
+        6,
+        7,
+        8
+      ],
+      "style_in_top_k": 0,
+      "pushed_out": []
+    },
+    {
+      "case_id": "eval-bank-chargeback",
+      "type": "near-miss",
+      "style_ranks": [
+        9,
+        14,
+        16
+      ],
+      "style_in_top_k": 0,
+      "pushed_out": []
+    },
+    {
+      "case_id": "eval-shipping-compensation",
+      "type": "near-miss",
+      "style_ranks": [
+        13,
+        14,
+        15
+      ],
+      "style_in_top_k": 0,
+      "pushed_out": []
+    },
+    {
+      "case_id": "eval-cafeteria",
+      "type": "off-topic",
+      "style_ranks": [
+        8,
+        12,
+        15
+      ],
+      "style_in_top_k": 0,
+      "pushed_out": []
+    },
+    {
+      "case_id": "eval-bicycle",
+      "type": "off-topic",
+      "style_ranks": [
+        9,
+        11,
+        13
+      ],
+      "style_in_top_k": 0,
+      "pushed_out": []
+    }
+  ]
+}

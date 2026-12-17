@@ -4,6 +4,7 @@ version = "0.1.0"
 requires-python = ">=3.13.17"
 dependencies = [
     "click>=8.5.0",
+    "matplotlib>=3.11.2",
     "numpy>=2.5.4",
     "peft>=0.21.2",
     "pydantic>=2.14.1",
@@ -14,6 +15,13 @@ dependencies = [
     "transformers>=5.20.2",
 ]
 
+[build-system]
+requires = ["uv_build>=0.13.5,<0.14"]
+build-backend = "uv_build"
+
+[tool.uv.build-backend]
+module-name = "northstar_hybrid"
+
 [dependency-groups]
 dev = [
     "ipykernel>=7.4.0",
@@ -23,6 +31,8 @@ dev = [
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
+# The reference solution keeps its own tests: uv run pytest solution/tests
+testpaths = ["tests"]
 
 [tool.uv]
 required-version = ">=0.13.5"
