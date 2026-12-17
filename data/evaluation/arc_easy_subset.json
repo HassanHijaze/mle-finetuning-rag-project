@@ -1,0 +1,610 @@
+{
+  "description": "Fixed 50-question subset of ARC-Easy for the capability regression check. Fixed before any run.",
+  "source": "https://huggingface.co/datasets/allenai/ai2_arc (config ARC-Easy, split test, 2376 questions)",
+  "revision": "210d026faf9955653af8916fad021475a3f00453",
+  "license": "CC BY-SA 4.0; Clark et al. 2018, arXiv:1803.05457; questions unchanged",
+  "selection": "sorted(random.Random(7).sample(range(2376), 50)) on the original row order",
+  "scoring": "Prompt 'Question: {question}\\nAnswer:' without a chat template. For each choice, sum the log-probabilities of ' {choice text}' and divide by the number of characters in the choice text. The highest value is the model's answer.",
+  "items": [
+    {
+      "row": 153,
+      "id": "Mercury_SC_401166",
+      "question": "Which object works best when reflecting light?",
+      "choices": {
+        "A": "mirror",
+        "B": "camera",
+        "C": "binoculars",
+        "D": "eyeglasses"
+      },
+      "answer": "A"
+    },
+    {
+      "row": 190,
+      "id": "Mercury_7239890",
+      "question": "The biological selection of a particular allele for a trait to be passed to offspring has nothing do with the selection of the allele for another trait. Which of the following supports this statement?",
+      "choices": {
+        "A": "law of independent assortment",
+        "B": "law of dominance",
+        "C": "law of segregation",
+        "D": "law of recessiveness"
+      },
+      "answer": "A"
+    },
+    {
+      "row": 197,
+      "id": "Mercury_7205573",
+      "question": "All of the planets in the solar system formed at about the same time from a large cloud of gas and dust. How is Earth different from other planets in the solar system?",
+      "choices": {
+        "A": "Earth has no natural satellites.",
+        "B": "Earth's atmosphere is composed of gases.",
+        "C": "Water is found in all three phases on Earth.",
+        "D": "Volcanoes release liquid rock onto Earth's surface."
+      },
+      "answer": "C"
+    },
+    {
+      "row": 203,
+      "id": "ACTAAP_2013_7_13",
+      "question": "Xylem cells have very thick walls. They make up most of a tree trunk and its branches. What system in vertebrates provides the same function as the xylem cells in a tree?",
+      "choices": {
+        "A": "the skeletal system",
+        "B": "the endocrine system",
+        "C": "the respiratory system",
+        "D": "the integumentary system"
+      },
+      "answer": "A"
+    },
+    {
+      "row": 237,
+      "id": "Mercury_SC_416142",
+      "question": "Which would most help pollinators find flowers that are pollinated at night?",
+      "choices": {
+        "A": "shape",
+        "B": "color",
+        "C": "size",
+        "D": "fragrance"
+      },
+      "answer": "D"
+    },
+    {
+      "row": 242,
+      "id": "CSZ30768",
+      "question": "Which of the following elements is best able to combine with itself and hydrogen [H] to form large molecules?",
+      "choices": {
+        "A": "sodium [Na]",
+        "B": "lithium [Li]",
+        "C": "sulfur [S]",
+        "D": "carbon [C]"
+      },
+      "answer": "D"
+    },
+    {
+      "row": 244,
+      "id": "AIMS_2009_4_25",
+      "question": "Four students tried to find out which magnet was the strongest. They each shared one idea. Which idea shows scientific thinking?",
+      "choices": {
+        "A": "We can pick the longest magnet.",
+        "B": "We can pick the heaviest magnet.",
+        "C": "We can measure the strength of the magnets.",
+        "D": "We can vote for the magnet that we think is the strongest."
+      },
+      "answer": "C"
+    },
+    {
+      "row": 253,
+      "id": "AKDE&ED_2008_8_20",
+      "question": "What is a primary role of decomposers in an ecosystem?",
+      "choices": {
+        "A": "They eliminate matter by taking nitrogen from the ecosystem.",
+        "B": "They eliminate matter by taking phosphorus from the ecosystem.",
+        "C": "They cycle matter by returning carbon and other matter to the ecosystem.",
+        "D": "They cycle matter by returning oxygen and other matter to the ecosystem."
+      },
+      "answer": "C"
+    },
+    {
+      "row": 257,
+      "id": "Mercury_SC_401161",
+      "question": "Which liquid most likely contains a dissolved gas?",
+      "choices": {
+        "A": "whole milk",
+        "B": "house paint",
+        "C": "mud puddle",
+        "D": "carbonated soda"
+      },
+      "answer": "D"
+    },
+    {
+      "row": 286,
+      "id": "Mercury_SC_406684",
+      "question": "The life cycle of a beetle is similar to the butterfly. Which process changes the beetle from larva to adult?",
+      "choices": {
+        "A": "molting",
+        "B": "migration",
+        "C": "photosynthesis",
+        "D": "metamorphosis"
+      },
+      "answer": "D"
+    },
+    {
+      "row": 296,
+      "id": "MCAS_2006_9_13-v1",
+      "question": "Which of the following colors of visible light has the longest wavelength?",
+      "choices": {
+        "A": "red",
+        "B": "blue",
+        "C": "green",
+        "D": "orange"
+      },
+      "answer": "A"
+    },
+    {
+      "row": 352,
+      "id": "Mercury_7003728",
+      "question": "Which form of energy is in firewood?",
+      "choices": {
+        "A": "light",
+        "B": "sound",
+        "C": "kinetic",
+        "D": "potential"
+      },
+      "answer": "D"
+    },
+    {
+      "row": 371,
+      "id": "MDSA_2011_4_16",
+      "question": "All organisms need food to survive. Which statement best describes the purpose of food for organisms?",
+      "choices": {
+        "A": "Food provides skin color.",
+        "B": "Food provides oxygen for life.",
+        "C": "Food provides water for energy.",
+        "D": "Food provides energy for growth."
+      },
+      "answer": "D"
+    },
+    {
+      "row": 385,
+      "id": "MCAS_2003_8_5",
+      "question": "Which of the following is a necessary condition for a lunar eclipse to occur?",
+      "choices": {
+        "A": "The Moon must be full.",
+        "B": "The Moon must be waxing.",
+        "C": "It must be the beginning of the month.",
+        "D": "It must be winter in the Northern Hemisphere."
+      },
+      "answer": "A"
+    },
+    {
+      "row": 399,
+      "id": "TIMSS_2011_4_pg97",
+      "question": "A metal spoon and a wooden spoon are used to stir a pot of hot soup. After a few minutes, the metal spoon feels hotter than the wooden spoon. What explains this?",
+      "choices": {
+        "A": "Metal is always hotter than wood.",
+        "B": "Metal conducts heat better than wood.",
+        "C": "Metal conducts electricity better than wood.",
+        "D": "Metal heats up the water better than the wood."
+      },
+      "answer": "B"
+    },
+    {
+      "row": 422,
+      "id": "Mercury_177485",
+      "question": "What is the name of a circuit in which the current splits at the junctions?",
+      "choices": {
+        "A": "closed circuit",
+        "B": "parallel circuit",
+        "C": "series circuit",
+        "D": "short circuit"
+      },
+      "answer": "B"
+    },
+    {
+      "row": 482,
+      "id": "Mercury_SC_400181",
+      "question": "Which characteristic best identifies a pure substance?",
+      "choices": {
+        "A": "shape",
+        "B": "texture",
+        "C": "melting point",
+        "D": "state of matter"
+      },
+      "answer": "C"
+    },
+    {
+      "row": 507,
+      "id": "Mercury_7248203",
+      "question": "Two species of garter snake in the genus Thamnophis originated from a single ancestor. These two species live in the same geographic area, however, one lives in arid land and the other lives in water.Which of the following best identifies the cause of speciation between these two garter snakes?",
+      "choices": {
+        "A": "mechanical isolation",
+        "B": "behavioral isolation",
+        "C": "habitat isolation",
+        "D": "allopatric isolation"
+      },
+      "answer": "C"
+    },
+    {
+      "row": 545,
+      "id": "Mercury_7218663",
+      "question": "Which difference between water and ice results in ice floating on cold water?",
+      "choices": {
+        "A": "heat",
+        "B": "shape",
+        "C": "density",
+        "D": "volume"
+      },
+      "answer": "C"
+    },
+    {
+      "row": 590,
+      "id": "MEA_2016_5_8",
+      "question": "How do plants affect their environment?",
+      "choices": {
+        "A": "Plants clean the soil.",
+        "B": "Plants make sunlight brighter.",
+        "C": "Plants make food used by other organisms.",
+        "D": "Plants create water"
+      },
+      "answer": "C"
+    },
+    {
+      "row": 617,
+      "id": "Mercury_7142748",
+      "question": "When heat flows from a hot spot to a cooler spot, entropy increases. When heat is forced to flow from a cool spot to a warmer spot, entropy decreases. Marta is looking for something in her house that causes a decrease in entropy. Which of these should she choose?",
+      "choices": {
+        "A": "an ice cube melting",
+        "B": "the refrigerator",
+        "C": "an egg frying",
+        "D": "the toaster"
+      },
+      "answer": "B"
+    },
+    {
+      "row": 740,
+      "id": "MCAS_2005_5_33",
+      "question": "Sound reaches our ears because sound makes air particles",
+      "choices": {
+        "A": "heat up.",
+        "B": "cool down.",
+        "C": "slow down.",
+        "D": "vibrate."
+      },
+      "answer": "D"
+    },
+    {
+      "row": 769,
+      "id": "Mercury_416507",
+      "question": "A student wrote the following claim on a homework assignment: \"Eukaryotic cells need more lipids than prokaryotic cells.\" Which statement below provides the BEST support for her claim?",
+      "choices": {
+        "A": "Eukaryotic cells have a nucleus.",
+        "B": "Eukaryotic cells make up multicellular organisms.",
+        "C": "Eukaryotic cells contain membrane-bound organelles.",
+        "D": "Eukaryotic cells perform cellular respiration."
+      },
+      "answer": "C"
+    },
+    {
+      "row": 879,
+      "id": "Mercury_7069388",
+      "question": "A flat piece of paper has a mass of 5 grams. When the paper is crumpled into a ball, the mass of the crumpled paper is",
+      "choices": {
+        "A": "much more than that of the flat paper.",
+        "B": "slightly more than that of the flat paper.",
+        "C": "the same as that of the flat paper.",
+        "D": "slightly less than that of the flat paper."
+      },
+      "answer": "C"
+    },
+    {
+      "row": 905,
+      "id": "Mercury_409111",
+      "question": "The human hearing range is 20-20,000 hertz. A sound Peggy heard was measured at 15,000 hertz. Which characteristic best describes the sound wave that Peggy heard?",
+      "choices": {
+        "A": "fast speed",
+        "B": "high frequency",
+        "C": "large amplitude",
+        "D": "long wavelength"
+      },
+      "answer": "B"
+    },
+    {
+      "row": 914,
+      "id": "MCAS_2000_4_35",
+      "question": "In the United States, each day the Sun appears to",
+      "choices": {
+        "A": "rise in the west and set in the east.",
+        "B": "rise in the east and set in the west.",
+        "C": "rise in the north and set in the south.",
+        "D": "rise in the south and set in the north."
+      },
+      "answer": "B"
+    },
+    {
+      "row": 985,
+      "id": "Mercury_7220833",
+      "question": "Which of these had the greatest impact on the current shape of Nevada's basin and range landscape?",
+      "choices": {
+        "A": "tidal forces",
+        "B": "wind erosion",
+        "C": "plate tectonics",
+        "D": "global warming"
+      },
+      "answer": "C"
+    },
+    {
+      "row": 1186,
+      "id": "Mercury_7246278",
+      "question": "Which crustal feature forms when two continental plates collide?",
+      "choices": {
+        "A": "trenches",
+        "B": "rift zones",
+        "C": "tidal zones",
+        "D": "mountain ranges"
+      },
+      "answer": "D"
+    },
+    {
+      "row": 1263,
+      "id": "Mercury_SC_408925",
+      "question": "Which best describes how earthworms improve soil as they eat dead plant material?",
+      "choices": {
+        "A": "They make the soil clean.",
+        "B": "They keep disease out of the soil.",
+        "C": "They recycle nutrients into the soil.",
+        "D": "They remove extra water from the soil."
+      },
+      "answer": "C"
+    },
+    {
+      "row": 1326,
+      "id": "Mercury_7094938",
+      "question": "The Moon revolves around the Earth because of a non-contact force. What force of Earth keeps the Moon in orbit?",
+      "choices": {
+        "A": "electrical force",
+        "B": "magnetic force",
+        "C": "centripetal force",
+        "D": "gravitational force"
+      },
+      "answer": "D"
+    },
+    {
+      "row": 1497,
+      "id": "Mercury_SC_401160",
+      "question": "Which property of sugar remains after sugar is dissolved in water?",
+      "choices": {
+        "A": "color",
+        "B": "taste",
+        "C": "shape",
+        "D": "texture"
+      },
+      "answer": "B"
+    },
+    {
+      "row": 1525,
+      "id": "Mercury_404900",
+      "question": "During which process are nuclei duplicated?",
+      "choices": {
+        "A": "mitosis",
+        "B": "respiration",
+        "C": "photosynthesis",
+        "D": "fertilization"
+      },
+      "answer": "A"
+    },
+    {
+      "row": 1617,
+      "id": "Mercury_7239453",
+      "question": "The extensive branching of neurons helps them to perform which function?",
+      "choices": {
+        "A": "maintain structural stability",
+        "B": "stockpile chemical energy",
+        "C": "communicate with other neurons",
+        "D": "secrete hormones"
+      },
+      "answer": "C"
+    },
+    {
+      "row": 1624,
+      "id": "NCEOGA_2013_5_6",
+      "question": "Which is most responsible for the uneven heating of the air in the atmosphere?",
+      "choices": {
+        "A": "radiation",
+        "B": "convection",
+        "C": "conduction",
+        "D": "condensation"
+      },
+      "answer": "B"
+    },
+    {
+      "row": 1712,
+      "id": "MCAS_1999_4_21",
+      "question": "A marsh in your neighborhood dried up during a long, hot summer. This is most likely to cause which of the following changes in the neighborhood?",
+      "choices": {
+        "A": "an increase in the number of bats",
+        "B": "a decrease in the number of mosquitoes",
+        "C": "an increase in the number of insect-eating birds",
+        "D": "a decrease in the number of Japanese beetles"
+      },
+      "answer": "B"
+    },
+    {
+      "row": 1716,
+      "id": "MCAS_1999_8_32",
+      "question": "When coal is burned to produce electricity, the electrical energy produced is less than the potential energy in the coal. Which best explains this observation?",
+      "choices": {
+        "A": "As coal is heated, some of the molecules move so fast that they are destroyed.",
+        "B": "Some of the energy in coal is destroyed by the intense heat required to release its potential energy.",
+        "C": "Some of the potential energy in coal is converted into forms of energy other than electricity.",
+        "D": "The amount of potential energy in fuels is overestimated."
+      },
+      "answer": "C"
+    },
+    {
+      "row": 1738,
+      "id": "NYSEDREGENTS_2015_4_28",
+      "question": "Which type of organism helps return nutrients from dead plants and animals to the soil?",
+      "choices": {
+        "A": "producer",
+        "B": "prey",
+        "C": "predator",
+        "D": "decomposer"
+      },
+      "answer": "D"
+    },
+    {
+      "row": 1776,
+      "id": "Mercury_7017885",
+      "question": "The motion of atoms and molecules in a substance is",
+      "choices": {
+        "A": "thermal energy.",
+        "B": "chemical energy.",
+        "C": "mechanical energy.",
+        "D": "electromagnetic energy."
+      },
+      "answer": "A"
+    },
+    {
+      "row": 2078,
+      "id": "NYSEDREGENTS_2010_4_21",
+      "question": "Plants are producers because they",
+      "choices": {
+        "A": "make their own food",
+        "B": "can grow in soil",
+        "C": "need water to grow",
+        "D": "take in nutrients"
+      },
+      "answer": "A"
+    },
+    {
+      "row": 2194,
+      "id": "TIMSS_2003_8_pg122",
+      "question": "Which group of energy sources are ALL renewable?",
+      "choices": {
+        "A": "coal, oil, and natural gas",
+        "B": "solar, oil, and geothermal",
+        "C": "wind, solar, and tidal",
+        "D": "natural gas, solar, and tidal"
+      },
+      "answer": "C"
+    },
+    {
+      "row": 2214,
+      "id": "MCAS_2010_8_12013",
+      "question": "Which of the following correctly lists the structures in space from smallest to largest?",
+      "choices": {
+        "A": "star, galaxy, solar system, universe",
+        "B": "star, solar system, galaxy, universe",
+        "C": "star, solar system, universe, galaxy",
+        "D": "star, universe, solar system, galaxy"
+      },
+      "answer": "B"
+    },
+    {
+      "row": 2243,
+      "id": "Mercury_SC_402112",
+      "question": "Students are conducting an investigation to see how sunlight affects the speed of plant growth. They measure the growth of the plant at the end of two weeks. What would be the best way to communicate the results of this investigation?",
+      "choices": {
+        "A": "draw a picture",
+        "B": "make some notes",
+        "C": "make a chart or graph",
+        "D": "tell the science teacher"
+      },
+      "answer": "C"
+    },
+    {
+      "row": 2257,
+      "id": "Mercury_417470",
+      "question": "Which stimulus causes a responding plant to demonstrate phototropism?",
+      "choices": {
+        "A": "intensity of light",
+        "B": "direction of light",
+        "C": "length of day",
+        "D": "time of day"
+      },
+      "answer": "B"
+    },
+    {
+      "row": 2280,
+      "id": "Mercury_7013825",
+      "question": "Which pair of systems is responsible for the flow of blood in the human body?",
+      "choices": {
+        "A": "circulatory and skeletal systems",
+        "B": "skeletal and excretory systems",
+        "C": "muscular and circulatory systems",
+        "D": "respiratory and muscular systems"
+      },
+      "answer": "C"
+    },
+    {
+      "row": 2294,
+      "id": "Mercury_7109428",
+      "question": "The nucleus contains DNA. Which statement best describes how DNA controls the working of the cell?",
+      "choices": {
+        "A": "It codes for proteins.",
+        "B": "It inhibits division of cells.",
+        "C": "It helps in energy transformation.",
+        "D": "It regulates traffic in and out of the cell."
+      },
+      "answer": "A"
+    },
+    {
+      "row": 2311,
+      "id": "VASoL_2007_3_18",
+      "question": "Which of these does the MOST harm to the air?",
+      "choices": {
+        "A": "Chopping down trees with an ax in the backyard",
+        "B": "Collecting fall leaves",
+        "C": "Cutting grass with a gas-powered lawnmower",
+        "D": "Picking colorful wildflowers along the highway"
+      },
+      "answer": "C"
+    },
+    {
+      "row": 2316,
+      "id": "NYSEDREGENTS_2015_4_27",
+      "question": "A bird builds a nest to",
+      "choices": {
+        "A": "hibernate in winter",
+        "B": "shelter its offspring",
+        "C": "produce more feathers",
+        "D": "eliminate waste"
+      },
+      "answer": "B"
+    },
+    {
+      "row": 2338,
+      "id": "Mercury_7007438",
+      "question": "As an object falls, air resistance gradually increases until it is equal with the pull of gravity. This effect is called",
+      "choices": {
+        "A": "final velocity.",
+        "B": "initial velocity.",
+        "C": "escape velocity.",
+        "D": "terminal velocity."
+      },
+      "answer": "D"
+    },
+    {
+      "row": 2339,
+      "id": "Mercury_7007788",
+      "question": "All of these elements are metals except",
+      "choices": {
+        "A": "gold.",
+        "B": "helium.",
+        "C": "sodium.",
+        "D": "aluminum."
+      },
+      "answer": "B"
+    },
+    {
+      "row": 2363,
+      "id": "MCAS_2010_5_13",
+      "question": "Which of the following must all plant and animal species do in order for each species to survive?",
+      "choices": {
+        "A": "migrate",
+        "B": "reproduce",
+        "C": "make food",
+        "D": "change color"
+      },
+      "answer": "B"
+    }
+  ]
+}

@@ -76,3 +76,101 @@ Add new entries at the bottom. Do not rewrite old ones: if a decision changes, a
 - **Why:** The refusal rule (decision 6) looks for exact phrases. Every RAG system must be told them, or LoRA has an advantage because it saw them in training.
 - **Not picked:** Relying on retrieval of `response-style.md` to supply the wording, because it would reach the model only for some questions. A different prompt per system, because it would break the like-for-like comparison.
 - **Evidence:** `train-style-02` teaches LoRA this wording. No run yet; whether the base model follows the instruction is unknown.
+
+## 10. Few-shot control (exploratory) (2026-12-17)
+
+- **Decision:** Add system (f): (b) plus 3 fixed worked examples in the prompt, plus the same citation fix as (c). The examples are `train-refund-01`, `train-security-02` and `train-style-02`. (f) has a prompt limit of 640 tokens; every other system keeps 256. It is reported next to (c) and (e) but is not part of the decision rule. Its added examples are the only exception to the identical prompt in decisions 1 and 9.
+- **Why:** It tests whether training is needed at all. The brief says few-shot prompting alone does not satisfy the LoRA requirement, so (f) is a control, not a replacement.
+- **Not picked:** Choosing examples after seeing results, which is open to bias. Using examples that resemble evaluation cases, which would leak answers. Adding (f) to the decision rule after the rule was committed, which would change the test after it was fixed.
+- **Evidence:** None yet. The examples were fixed before any run. Worst-case estimate with the project tokenizer: 524 tokens with paragraph chunks; 512 would fail, so 640 was set before any run.
+
+## 11. Two metric layers, judge reported separately (2026-12-17)
+
+- **Decision:** Layer 1 is deterministic, needs no API key and is the only layer the decision rule uses. Layer 2 is an LLM judge (`openai/gpt-oss-120b` on the Groq free tier, temperature 0) that scores seven criteria from 1 to 5 and is reported separately. 20 hand-labelled answers check the judge; below κ 0.6 a criterion is "direction only".
+- **Why:** Fixed rules are repeatable but miss synonyms and cannot judge meaning. A judge can, but it can be wrong or change between runs, so it must not decide the outcome. The brief also asks for a separate judge metric and an evaluation path without a key.
+- **Not picked:** Using judge scores in the decision rule, because they are less repeatable and depend on an outside service. Using SmolLM2 as the judge, because it would grade its own model family. Reporting judge scores without calibration, because nobody could tell how far to trust them.
+- **Evidence:** None yet; no answer has been generated or judged. SHA-256 of `eval/judge_rubric.md` with LF line endings: `656edc5c0090c417ac5d6f93564bffdb004192a3d306d25121d8da22ec6ce866`.
+
+## 12. Reference answers for every case (2026-12-17)
+
+- **Decision:** `data/evaluation/reference_answers.json` holds one short answer for each of the 32 cases, written only from the expected source files, with citations. Unsupported cases get one fixed refusal sentence. The file is never used for training or tuning.
+- **Why:** ROUGE-L, semantic similarity, perplexity and the judge all need a good answer to compare with. Fixing it now means it cannot be fitted to a system's output.
+- **Not picked:** Giving the judge only labels and policy text, because it would have to work out the right answer itself. Reusing the refusal from `train-style-02`, because LoRA has seen that exact sentence in training.
+- **Evidence:** All 32 answers pass our own Layer 1 rules for terms, citations, style and refusals. They were drafted by an AI assistant and still need a human check before the first run. SHA-256 (LF): `7b8f5880bacba21a19e91b5fccff86563a793139d0ace7de31f9b0e405ce4450`.
+
+## 13. Metric layers and judge setup (2026-12-17, replaces decision 11)
+
+- **Decision:** Layer 1 is deterministic and the only metric layer in the decision rule. Layer 1b (ROUGE-L, semantic similarity, perplexity) is deterministic and reported only. Layer 2 is the judge from decision 11, now with reference answers and Pydantic-validated JSON; invalid output is retried once, then counted as "judge failed". Calibration stays at 20 hand-labelled answers, with "direction only" below κ 0.6.
+- **Why:** Each layer sees different failures: rules catch what we can write down, overlap shows drift from a good answer, and the judge reads meaning. Only the first is transparent enough to decide the outcome.
+- **Not picked:** Putting ROUGE or similarity in the decision rule, because a wrong number barely changes the score. BLEU, because it adds little to ROUGE-L on answers this short. Filling in failed judge scores, because it would hide the failures.
+- **Evidence:** Lectures 5.5 and 5.6 show fluent but wrong answers that overlap metrics miss. Lecture 5.5 suggests 30 to 50 labelled answers for checking a judge, so 20 gives only a rough κ. SHA-256 of `eval/judge_rubric.md` (LF), which replaces the one in decision 11: `9c6c1af98917fc44acdfc16b55e126705a4f20b570762300841313c3b2535608`.
+
+## 14. Pairwise judging of (c) against (e) (2026-12-17)
+
+- **Decision:** For each case the judge compares (c) with the median seed of (e), in both orders. A win counts only if it holds in both orders; otherwise it is a tie. Reported only.
+- **Why:** The project asks which of two systems is better, and a direct comparison answers that. Judges can favour a position, so a win must survive the swap.
+- **Not picked:** One order only, because position bias would go unseen. All 5 seeds, because it needs 320 calls instead of 64. The best seed, because it overstates the result.
+- **Evidence:** Lectures 5.5 and 5.6 recommend judging both orders. No run yet.
+
+## 15. Capability regression check (2026-12-17)
+
+- **Decision:** Compare the base model with each adapter on 10 fixed everyday instructions and 50 fixed ARC-Easy questions, and report accuracy before and after.
+- **Why:** Training on one task can make a model worse at others, and our own cases would not show it.
+- **Not picked:** Skipping the check because RAG answers are the only use, since a damaged model can also fail on unusual questions. A full benchmark, because it takes longer and we only need a before/after comparison. A harder benchmark, because a 135M model may already be close to guessing.
+- **Evidence:** Lecture 5.6 recommends these two checks before shipping a fine-tune. No run yet, so the base scores are unknown. SHA-256 (LF): `general_instructions.json` `5b407f37dd53aa9c54005daed69805959a14f5cd5a5d6300cf7c164790a1da6f`, `arc_easy_subset.json` `81774e92a92c8bff01659879fd5d52da56e4e38b7c69bfa32494a08fb65bef12`.
+
+## 16. Extra KEEP condition: nothing important gets worse (2026-12-17, extends decision 8)
+
+- **Decision:** KEEP also requires, as means over 5 seeds, that (e) is at most 1 case worse than (c) on style compliance and on forbidden-claim rate, and that the adapters lose at most 1 everyday instruction and at most 1 benchmark question. If only this condition fails, KEEP becomes REVISE.
+- **Why:** A gain in accuracy is not worth keeping if the adapter breaks style, makes forbidden claims or forgets general skills. A margin of 1 allows for small noise.
+- **Not picked:** No margin, because one changed answer could decide the project. REJECT on failure, because a real gain with a side effect is worth another attempt.
+- **Evidence:** None yet; set before any run. 1 of 50 benchmark questions is a strict limit, because small changes to a model can move more answers than that.
+
+## 17. Failures count as wrong answers (2026-12-17)
+
+- **Decision:** Any crash, timeout (120 seconds), or empty or unparseable output is a wrong answer for that system and is logged. Nothing is skipped or replaced by a fallback. An invalid judge reply counts as "judge failed", not against the system.
+- **Why:** Skipping failures would raise the score of the less reliable system.
+- **Not picked:** Retrying the system until it works, because users would see the first failure. Counting an empty answer as an abstention, because a system could then score by saying nothing.
+- **Evidence:** None yet. The reference run took about 0.7 seconds per answer, so 120 seconds only catches real hangs.
+
+## 18. One versioned prompt file (2026-12-17)
+
+- **Decision:** All systems and LoRA training load the prompt from `prompts/answer_prompt_v1.md`, which has 6 labelled parts. After the first run, any change means a new version and a new decision entry.
+- **Why:** One file keeps the comparison fair and uses the same format in training and at inference. A version shows which prompt produced which result.
+- **Not picked:** Prompt text inside the code, because it is easy to change without notice. Editing v1 in place, because old results would no longer match their prompt.
+- **Evidence:** Lecture 5.2 recommends versioned prompts; lecture 5.5 recommends one template for training and use. Worst-case estimates with the project tokenizer and paragraph chunks: 249 of 256 tokens, and 545 of 640 for (f). The longest training example has 198 tokens. SHA-256 (LF): `f2161ef8a09b54045fa1032382d5fdc7d7d943dead09726ed0a941a8ba8086a2`.
+
+## 19. OpenAI judge with a smaller scope (2026-12-17, replaces the Groq judge in decisions 11 and 13)
+
+- **Decision:** The judge is OpenAI `gpt-4.1-mini`, pinned to `gpt-4.1-mini-2025-04-14`, temperature 0. It scores (b), (c), (f) and the median seed of (d) and (e) pointwise (160 calls), and compares (c) with the median seed of (e) in both orders (64 calls). Everything else in decision 13 stays. Layers 1 and 1b still need no key.
+- **Why:** The Groq free tier limits tokens per day, so judging all 448 answers would take several days. The new scope runs in one session for a small cost and still covers every comparison we report.
+- **Not picked:** Judging all 5 seeds, because Layer 1 already shows the spread between seeds. Judging (a), because it has no evidence to be faithful to. `gpt-6-luna`, OpenAI's suggested replacement, which has no shutdown date that we know of but was not checked for this task.
+- **Evidence:** OpenAI lists $0.40 per million input tokens and $1.60 per million output tokens. With about 330,000 input and 60,000 output tokens (our estimate), the cost is about $0.25. OpenAI's deprecations page gives a shutdown date of 14 January 2027, so the judge scores cannot be reproduced after that. SHA-256 of `eval/judge_rubric.md` (LF), which replaces the one in decision 13: `501552cf7caee0a903b19fd4f5201685c7a37ba48e9059a2330778687c344c91`.
+
+## 20. Wider benchmark margin in the KEEP condition (2026-12-17, replaces the regression limits in decision 16)
+
+- **Decision:** The regression condition fails only if the mean drop across seeds is more than 3 of 50 benchmark questions, or more than 1 of 10 everyday instructions. The style and forbidden-claim limits in decision 16 stay.
+- **Why:** On 50 questions, one standard error is about 3.5 questions when accuracy is near 50%. A drop of 1 or 2 questions cannot be told apart from noise.
+- **Not picked:** Keeping the limit at 1 of 50, because noise alone could turn KEEP into REVISE. A wider limit, because it could hide a real loss.
+- **Evidence:** Standard error = sqrt(0.5 × 0.5 / 50) = 0.071, or 3.5 questions. No run yet, so the base accuracy is unknown.
+
+## 21. 30 hand-labelled answers (2026-12-17, replaces the sample size in decisions 11 and 13)
+
+- **Decision:** 30 answers are labelled by hand instead of 20, with the same seed (7): 6 from each of the five judged systems.
+- **Why:** More labels make κ more reliable, and equal numbers per system keep one system from dominating.
+- **Not picked:** 20 labels, because κ would be very rough. 50 labels, because of the extra manual work.
+- **Evidence:** Lecture 5.5 suggests starting with 30 to 50 expert-scored answers.
+
+## 22. Report template fixed before any run (2026-12-17)
+
+- **Decision:** `reports/evaluation_report.template.md` fixes the sections, tables and verdict checklist of the final report. The report is a filled-in copy. Every section and row stays, and missing values are marked "not run" with the reason.
+- **Why:** With the layout fixed first, a bad result cannot be left out quietly, and the verdict follows the committed rule line by line.
+- **Not picked:** Writing the report after seeing the results, because it invites showing only what looks good. Generating the whole report from code, because the failure analysis and manual notes need a person.
+- **Evidence:** The template contains no results. Its checklist covers every condition of the decision rule in `docs/plan.md`, including the limits from decisions 16 and 20. SHA-256 (LF): `5c8f7fa7edefd7f242ba7960bb043c3734f0a174948f8dd2064a8b82ef8973cc`.
+
+## 23. Fixed seeds and top-k (2026-12-17, completes decisions 1 and 4)
+
+- **Decision:** The adapter is trained with seeds 1, 2, 3, 4 and 5. Every RAG system runs with top-k = 3. Top-k 1 and 5 are reported only in section 1 of the report.
+- **Why:** Naming both now means a bad seed cannot be swapped out and top-k cannot be picked to suit the results.
+- **Not picked:** Choosing seeds at run time, because nobody could check whether some were dropped. Choosing the best top-k after the retrieval results, because that would tune on the test cases. Top-k 5 for the systems, because the longer evidence would not fit the 256-token prompt limit in the worst case.
+- **Evidence:** Top-k 3 is the default in `.env.example` and was used in the reference run. With three paragraph chunks, the worst-case prompt is already 249 of 256 tokens (decision 18). No run yet.
