@@ -33,7 +33,6 @@ dev = [
 
 [tool.pytest.ini_options]
 pythonpath = ["."]
-# The reference solution keeps its own tests: uv run pytest solution/tests
 testpaths = ["tests"]
 
 [tool.uv]

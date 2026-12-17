@@ -4,7 +4,7 @@
 
 Northstar's support assistant answers customer questions from approved policies. The question for this project: **is a LoRA adapter on top of the same RAG pipeline worth its training and maintenance cost?**
 
-In the supplied reference run, baseline RAG had perfect retrieval (recall@3 and MRR 1.000) but 12 of its 14 answers were rejected for invalid citations. LoRA raised decision accuracy from 0.143 to 0.643, while raw term coverage only moved from 0.500 to 0.600. Much of the gain may therefore be citation format, which a few lines of code could also fix.
+In the course's supplied reference run, baseline RAG had perfect retrieval (recall@3 and MRR 1.000) but 12 of its 14 answers were rejected for invalid citations. LoRA raised decision accuracy from 0.143 to 0.643, while raw term coverage only moved from 0.500 to 0.600. Much of the gain may therefore be citation format, which a few lines of code could also fix.
 
 ## Systems
 
