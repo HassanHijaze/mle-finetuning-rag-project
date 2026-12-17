@@ -86,6 +86,11 @@ def encode_base_prompt(tokenizer: Any, template: PromptTemplate, question: str) 
     return _encode_messages(tokenizer, messages)
 
 
+def encode_instruction(tokenizer: Any, instruction: str) -> list[int]:
+    """Return the prompt of the regression check: the instruction alone, as the user message."""
+    return _encode_messages(tokenizer, [{"role": "user", "content": instruction}])
+
+
 def _encode_messages(tokenizer: Any, messages: list[dict[str, str]]) -> list[int]:
     text = tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
     return tokenizer(text, add_special_tokens=False)["input_ids"]

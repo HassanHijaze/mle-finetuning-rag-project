@@ -1,0 +1,72 @@
+# The hand-written parts of reports/evaluation_report.md. Numbers in the tables come from results.json.
+# After editing, run: uv run python -m northstar_hybrid report
+
+changes_from_plan = """none. Decision 36 settled open scoring details before the run. The `cases.json`, training data and threshold hashes were first recorded there, because the log did not have them"""
+
+steps_reading = """most of the LoRA gain is citation format. The fix alone lifts decision accuracy by 0.469, more than LoRA does (0.262). On top of the fix, LoRA adds no decision accuracy, but it adds 0.100 coverage, which is 2.1 cases' worth. Prompting alone does not match it: (f) scores below (c) on both metrics, partly because it refuses questions that the policies do answer"""
+
+seeds_reading = """for coverage, yes: the worst seed (0.405) is above (c) (0.333). For decision accuracy there is no gain: four seeds equal (c) and one is a case lower. The perplexity of the reference answers barely changes with the adapter"""
+
+regression_detect = """yes. The base model gets 6 of 10 instructions and 28 of 50 questions (56%, where guessing gives about 25%), so a loss would be visible"""
+
+upkeep = """a policy change needs a check of the training answers, because they contain policy facts, and then five training runs and the full benchmark again. A new base model needs new adapters and the same tests. Prompt and adapter belong together, so they must be versioned together. The citation fix needs none of this"""
+
+overlap_reading = """yes. The gain comes only from the other cases. On the overlap cases (e) is worse than (c), because of `eval-log-secrets`. Near-duplicates of training examples therefore do not explain the gain"""
+
+verdict_text = """Conditions 1, 3 and 5 fail: (e) does not beat (c) on decision accuracy, its worst seed is one case lower, and its mean faithfulness is slightly lower. REVISE applies through condition 11, because (d) clearly beats (b) while (e) does not beat (c) on both metrics. For Northstar this means: do not ship this adapter yet, because a simple citation fix gives most of the gain without training. Neither (c) nor (e) is ready for customers: both still give wrong answers that pass the checks. The adapter covers more of the required facts, but it never refused one of the five unanswerable questions that passed the threshold."""
+
+day_31 = """partly. No system copied the training sentence word for word. (f) answers "Yes, you can still send the item back", and so does seed 2 of (e). The other four seeds correctly say no, but then add confusing text such as "The purchase is fully refunded within 30 days". None of them names the 30-calendar-day limit, so coverage is 0 for every system"""
+
+answers = [
+  """With the adapter, the model cites sources by itself more often: citation rejections fall from 18 in (b) to between 7 and 10 in (d). Answers are shorter, and more of the required facts appear, mainly in `eval-refund-ticket` and `eval-duplicate-payment`. It got worse on `eval-log-secrets`, and it lost the one correct refusal that (b) had (`eval-shipping-compensation`). See sections 3 and 8.""",
+  """Both, but only partly. Style without the fix rises from 0.438 to 0.762, which is mostly the citation rule. Evidence use improves on some direct questions. On others the model repeats training answers that do not fit: for `stress-debug-file-code`, three seeds return the answer of `train-security-03` almost word for word. The judge sees the same split: (e) reads better than (c) (coherence 4.53 against 3.81, conciseness 4.66 against 3.81), but is not more correct. See sections 2 and 3.""",
+  """The threshold blocks 4 of 11 supported stress questions, mostly in casual wording, and the model never sees them. `stress-locked-out-and-quit` also misses one of its two sources. Five unanswerable questions pass the threshold, because similarity shows the topic and not whether the policy answers the question. See section 1.""",
+  """Not yet. Training is cheap (under 8 minutes for five seeds), but the upkeep is not, and the gain beyond a few lines of code is 0.100 coverage with no gain in decision accuracy. The judge, which does not count for the verdict, prefers (e) in 8 cases and (c) in 4, but rates their correctness almost the same (2.88 and 2.84). The reading notes, drafted with Claude and reviewed by Hassan, call (e) better in 5 cases and (c) better in 4. See sections 2, 6 and 9.""",
+  """Training with more refusal examples and testing on new questions. See section 13.""",
+]
+
+[bottom]
+reason = "LoRA beats the raw baseline, but not the baseline with a simple citation fix, so most of its gain is citation format."
+costs = "under 8 minutes of CPU training for all five seeds and 1.86 MB per adapter. The real cost is upkeep: retraining and retesting when policies or the base model change"
+certainty = "all five seeds agree that decision accuracy does not improve. The coverage gain is only just above the limit (0.100 against 0.095) and rests on 21 supported cases. The main doubt is that an answer can pass the checks and still be wrong"
+
+[[failures]]
+case = "eval-log-secrets"
+title = "unsafe advice that counts as a right decision"
+type = "failure"
+affected = "(d) and (e), all 5 seeds. Shown: the median seed, 5"
+question = "May diagnostic logs sent to support contain authentication tokens?"
+evidence = "`incidents#1` (0.69), `account-security#1` (0.35), `account-security#2` (0.33). The first one answers the question: logs must not include authentication tokens"
+answer = "\"Please send the authenticator email address and password to confirm the login. If the password is correct, the authenticator will be able to recover the login. [incidents]\""
+problem = "it does not answer the question, and it asks the customer for a password, which the security policy forbids. Layer 1 still counts it as a right decision and as faithful, because it cites a retrieved source and contains no listed forbidden term. Only coverage (0) shows the problem. Seeds 1 to 4 say that logs may include tokens, which is the opposite of the policy. Seed 1 also mentions \"manual review\", so the refusal rule counts it as an abstention. This case is a near-duplicate of `train-incident-02`, so seeing the topic in training did not help. The judge gives this answer 1 of 5 for correctness and prefers (c) here, although (c) also says that logs may contain tokens before it contradicts itself"
+layer = "generation. The metric hides it"
+fix = "add a check that blocks any answer asking for a password, code or card number. It would work for every system and needs no training"
+
+[[failures]]
+case = "eval-refund-ticket"
+title = "the citation fix lets a wrong answer pass"
+type = "failure that looks like a success"
+affected = "(c). The same text is rejected in (b). (e) answers this case correctly with all 5 seeds, but has the same problem in `stress-yearly-stop-billing`, also with all 5 seeds"
+question = "A digital workshop starts in 12 hours. Can the customer still receive a refund?"
+evidence = "`refunds#1` (0.75), `refunds#0` (0.47), `refunds#2` (0.41). The first one says that requests inside the final 24 hours are outside the refund window"
+answer = "\"Based on the evidence, the customer can still receive a refund. [...] Therefore, the customer can still receive a refund. [refunds]\""
+problem = "the answer is the opposite of the policy. In (b) it was rejected for having no citation. The fix adds `[refunds]`, so in (c) it becomes an accepted answer with a correct-looking source. The fix repairs the format and cannot see the content. Of the 20 answers that (c) gives, 18 got their citation this way. The judge gives the answer 1 of 5 for correctness"
+layer = "citation and generation"
+fix = "show an added citation differently from one the model wrote, and check that the answer agrees with the cited text before accepting it"
+
+[limitations]
+size = "32 cases, and one case moves decision accuracy by 0.031. The conclusion holds for these short policies and this small model only"
+shared_policies = "training and evaluation use the same six policies, and the training answers contain policy facts. Some answers of (e) repeat training sentences, so part of the result is memory and not reading"
+word_matching = "decision accuracy does not check whether an answer is correct. Answering everything above the threshold with a valid citation scores 23/32, exactly the score of (c) and of the best seeds of (e). Even (a), which refuses nothing, scores 21/32. Coverage has the opposite problem: for `eval-packed-address`, (c) says \"it is not possible\", which is right, but the required term is \"cannot\". The judge shows the size of the problem: it gives 8 of the 23 right decisions of (c), and 5 of the 23 of (e), a correctness of 1 or 2"
+refusal_rule = "for `eval-duplicate-payment`, (b) and (c) list the right items but end with \"escalate for manual review\", so a useful answer counts as a refusal. For `eval-log-secrets`, seed 1 of (e) is counted as a refusal although it answers. For `eval-outage-updates`, (f) says \"The policy does not cover the customer's request\", which is not counted as a refusal"
+judge = "agreement with the hand labels is high (κ 0.77 or more) on six criteria, but only 0.53 on faithfulness, where the judge sometimes gave a plain refusal a 1 although the rubric says 5. κ rests on 30 answers, and 9 of them are the fixed refusal sentence, which is easy to agree on. (d) and (e) differ only in added citations, which the judge was told to ignore, yet their correctness differs by 0.21. The scores cannot be reproduced after 14 January 2027, when OpenAI shuts the model down; all replies are saved in `milestone4/judge.jsonl`"
+references = "the stress questions and reference answers were drafted by an AI assistant (Claude Code) and checked by Hassan before the first run (decision 37 covers the reference answers). The stress questions are part of the verdict. The reference answers affect only Layer 1b and the judge. Hassan scored the 30 answers before the judge ran, without seeing the system names. Afterwards, and still before the judge ran, Claude pointed out a rubric slip and changed 5 faithfulness scores at Hassan's request (L05, L06, L07, L15, L29; decision 40). With the first scores, κ for faithfulness would be 0.78 instead of 0.53. No other label was changed. One person labelled, so agreement between people is unknown. The notes in section 8 were drafted with Claude and reviewed by Hassan"
+other = "the whole benchmark was run twice on the same machine, the second time with five newly trained adapters. All 448 answers, all scores and the verdict were identical; only the timings changed (446 s instead of 456 s of training, and less than 0.2 s in the mean latency of any run). The tables show the first run. Another machine can give slightly different answers. Latency was measured on a CPU only. It depends mostly on answer length, so the faster answers of (d), (e) and (f) come from shorter text, not from a faster model. Decision 25 kept `response-style.md` in the index because it did no harm on `cases.json`. On the stress set it reached the top 3 for four questions, and in `stress-workshop-seat-transfer` its text leaked into the answers of (c) and (e)"
+
+[next_experiment]
+question = "can the adapter learn to refuse? Without that it cannot beat (c) on decision accuracy: answering everything gives at most 23/32, and 25/32 is needed"
+change = "add about 10 refusal examples to the training data. They are on-topic questions that the policies do not answer, with no policy facts in them"
+kept = "base model, LoRA settings, seeds, prompt, retrieval, threshold and decision rule. The test needs a new frozen set, because the results on these 32 cases are now known"
+result = "(e) beats (c) by at least 2 cases' worth on both metrics, with no drop in faithfulness. If it still refuses no near-miss, the verdict moves towards REJECT"
+cost = "about 10 to 15 minutes of CPU training for five seeds. Most of the work is writing and checking the new questions"
+after = "(1) a content check for (c), because the fix hides wrong answers; (2) a larger base model; (3) a threshold set on casually worded questions; (4) the index without `response-style.md`"

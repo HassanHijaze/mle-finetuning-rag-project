@@ -62,3 +62,38 @@ def plot_losses(losses: dict[int, list[float]], path: Path) -> None:
     axes.legend(frameon=False, labelcolor=INK, fontsize=9)
     figure.savefig(path, dpi=150, facecolor="white")
     plt.close(figure)
+
+
+def plot_scoreboard(rows: list[dict], path: Path) -> None:
+    """Plot decision accuracy and coverage per system, with the seed range where there is one."""
+    metrics = [("accuracy", "#257de0", "Decision accuracy"), ("coverage", "#f47230", "Coverage")]
+    figure, axes = plt.subplots(figsize=(9, 4.8), layout="constrained")
+    width = 0.36
+    for offset, (name, color, label) in zip((-0.19, 0.19), metrics, strict=True):
+        for x, row in enumerate(rows):
+            mean, low, high = row[name]
+            axes.bar(x + offset, mean, width, color=color, label=label if x == 0 else None, zorder=2)
+            if row["seeds"]:
+                axes.errorbar(
+                    x + offset, mean, yerr=[[mean - low], [high - mean]], color=INK, capsize=4,
+                    linewidth=1.5, zorder=3,
+                )
+            axes.annotate(
+                f"{mean:.2f}", (x + offset, high), xytext=(0, 4), textcoords="offset points",
+                ha="center", fontsize=9, color=INK,
+            )
+    axes.set_xticks(range(len(rows)), [row["label"] for row in rows], fontsize=9, color=INK)
+    axes.set_ylim(0, 1)
+    axes.set_title(
+        "Decision accuracy and coverage on all 32 cases", color=INK, loc="left", pad=24
+    )
+    axes.annotate(
+        "Lines on (d) and (e) show the lowest and highest of 5 seeds", (0, 1), xycoords="axes fraction",
+        xytext=(0, 7), textcoords="offset points", fontsize=9, color=MUTED,
+    )
+    axes.grid(axis="y", color="#e5e5e5", linewidth=0.8)
+    axes.tick_params(length=0, colors=MUTED)
+    axes.spines[:].set_visible(False)
+    axes.legend(loc="upper right", frameon=False, labelcolor=INK, fontsize=9, ncols=2)
+    figure.savefig(path, dpi=150, facecolor="white")
+    plt.close(figure)

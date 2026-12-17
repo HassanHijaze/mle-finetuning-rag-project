@@ -152,6 +152,25 @@ def check_output(system: System, text: str, retrieved_ids: Sequence[str]) -> Out
     return Outcome("answered", None, text, cited, fixed)
 
 
+def derive_fixed(record: AnswerRecord, name: SystemName) -> AnswerRecord:
+    """Turn a record of (b) or (d) into one of (c) or (e): same raw output, plus the citation fix."""
+    if (record.system, name) not in {("b", "c"), ("d", "e")}:
+        raise ValueError(f"System ({name}) cannot be derived from ({record.system})")
+    if record.status == "failed" or record.reason == "below_threshold":
+        return record.model_copy(update={"system": name})
+    outcome = check_output(SYSTEMS[name], record.raw_output.strip(), [hit.doc_id for hit in record.hits])
+    return record.model_copy(
+        update={
+            "system": name,
+            "final_answer": outcome.text,
+            "cited_ids": outcome.cited_ids,
+            "citation_fixed": outcome.citation_fixed,
+            "status": outcome.status,
+            "reason": outcome.reason,
+        }
+    )
+
+
 class AnswerPath:
     """Answers questions with any of the systems."""
 

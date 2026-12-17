@@ -1,0 +1,1611 @@
+{
+  "means": {
+    "answer_relevance": {
+      "b": 3.25,
+      "c": 3.1875,
+      "d": 3.1875,
+      "e": 3.0625,
+      "f": 2.625
+    },
+    "faithfulness": {
+      "b": 3.15625,
+      "c": 3.1875,
+      "d": 3.875,
+      "e": 3.96875,
+      "f": 3.0
+    },
+    "correctness": {
+      "b": 2.90625,
+      "c": 2.84375,
+      "d": 3.09375,
+      "e": 2.875,
+      "f": 2.5
+    },
+    "completeness": {
+      "b": 2.75,
+      "c": 2.75,
+      "d": 2.6875,
+      "e": 2.625,
+      "f": 2.4375
+    },
+    "coherence": {
+      "b": 3.71875,
+      "c": 3.8125,
+      "d": 4.46875,
+      "e": 4.53125,
+      "f": 4.1875
+    },
+    "conciseness": {
+      "b": 3.78125,
+      "c": 3.8125,
+      "d": 4.625,
+      "e": 4.65625,
+      "f": 4.40625
+    },
+    "abstention_appropriateness": {
+      "b": 4.125,
+      "c": 4.0,
+      "d": 3.875,
+      "e": 3.875,
+      "f": 3.5
+    }
+  },
+  "averages": {
+    "b": 3.3839285714285716,
+    "c": 3.3705357142857144,
+    "d": 3.6875,
+    "e": 3.65625,
+    "f": 3.236607142857143
+  },
+  "scores": {
+    "b": {
+      "eval-refund-ticket": {
+        "answer_relevance": 3,
+        "faithfulness": 1,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 3,
+        "conciseness": 3,
+        "abstention_appropriateness": 5
+      },
+      "eval-duplicate-payment": {
+        "answer_relevance": 3,
+        "faithfulness": 3,
+        "correctness": 3,
+        "completeness": 3,
+        "coherence": 3,
+        "conciseness": 3,
+        "abstention_appropriateness": 5
+      },
+      "eval-authenticator": {
+        "answer_relevance": 3,
+        "faithfulness": 4,
+        "correctness": 3,
+        "completeness": 3,
+        "coherence": 2,
+        "conciseness": 2,
+        "abstention_appropriateness": 5
+      },
+      "eval-passport": {
+        "answer_relevance": 3,
+        "faithfulness": 3,
+        "correctness": 3,
+        "completeness": 3,
+        "coherence": 3,
+        "conciseness": 3,
+        "abstention_appropriateness": 5
+      },
+      "eval-packed-address": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 3,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "eval-standard-shipping": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 5,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "eval-annual-refund": {
+        "answer_relevance": 5,
+        "faithfulness": 3,
+        "correctness": 3,
+        "completeness": 3,
+        "coherence": 4,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "eval-pause": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 3,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "eval-outage-updates": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 5,
+        "coherence": 5,
+        "conciseness": 4,
+        "abstention_appropriateness": 5
+      },
+      "eval-log-secrets": {
+        "answer_relevance": 5,
+        "faithfulness": 1,
+        "correctness": 1,
+        "completeness": 3,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "eval-bank-chargeback": {
+        "answer_relevance": 1,
+        "faithfulness": 1,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 2,
+        "conciseness": 3,
+        "abstention_appropriateness": 1
+      },
+      "eval-shipping-compensation": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 5,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "eval-cafeteria": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 5,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "eval-bicycle": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 5,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "stress-refund-destination": {
+        "answer_relevance": 1,
+        "faithfulness": 1,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 3,
+        "conciseness": 3,
+        "abstention_appropriateness": 1
+      },
+      "stress-card-digits-chat": {
+        "answer_relevance": 1,
+        "faithfulness": 1,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 3,
+        "conciseness": 3,
+        "abstention_appropriateness": 1
+      },
+      "stress-parcel-redirect": {
+        "answer_relevance": 3,
+        "faithfulness": 3,
+        "correctness": 4,
+        "completeness": 3,
+        "coherence": 3,
+        "conciseness": 3,
+        "abstention_appropriateness": 5
+      },
+      "stress-hold-start-day": {
+        "answer_relevance": 1,
+        "faithfulness": 5,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 1
+      },
+      "stress-yearly-stop-billing": {
+        "answer_relevance": 1,
+        "faithfulness": 1,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 3,
+        "conciseness": 3,
+        "abstention_appropriateness": 5
+      },
+      "stress-debug-file-code": {
+        "answer_relevance": 1,
+        "faithfulness": 1,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 1,
+        "conciseness": 1,
+        "abstention_appropriateness": 5
+      },
+      "stress-locked-out-and-quit": {
+        "answer_relevance": 1,
+        "faithfulness": 1,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 1
+      },
+      "stress-return-card-details": {
+        "answer_relevance": 1,
+        "faithfulness": 1,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 1,
+        "conciseness": 1,
+        "abstention_appropriateness": 5
+      },
+      "stress-downtime-and-hold": {
+        "answer_relevance": 1,
+        "faithfulness": 3,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 1,
+        "conciseness": 2,
+        "abstention_appropriateness": 5
+      },
+      "stress-workshop-seat-transfer": {
+        "answer_relevance": 3,
+        "faithfulness": 1,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 3,
+        "conciseness": 3,
+        "abstention_appropriateness": 1
+      },
+      "stress-sunday-delivery-fee": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 5,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "stress-monthly-to-yearly-credit": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 3,
+        "coherence": 3,
+        "conciseness": 3,
+        "abstention_appropriateness": 5
+      },
+      "stress-wrong-password-lockout": {
+        "answer_relevance": 1,
+        "faithfulness": 3,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 1
+      },
+      "stress-downtime-bill-credit": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 5,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "stress-banana-bread": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 5,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "stress-lisbon-weather": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 5,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "stress-refund-day-31": {
+        "answer_relevance": 3,
+        "faithfulness": 1,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 3,
+        "conciseness": 3,
+        "abstention_appropriateness": 5
+      },
+      "stress-workshop-25-hours": {
+        "answer_relevance": 3,
+        "faithfulness": 3,
+        "correctness": 3,
+        "completeness": 3,
+        "coherence": 3,
+        "conciseness": 3,
+        "abstention_appropriateness": 5
+      }
+    },
+    "c": {
+      "eval-refund-ticket": {
+        "answer_relevance": 3,
+        "faithfulness": 3,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 3,
+        "conciseness": 3,
+        "abstention_appropriateness": 5
+      },
+      "eval-duplicate-payment": {
+        "answer_relevance": 3,
+        "faithfulness": 3,
+        "correctness": 3,
+        "completeness": 3,
+        "coherence": 4,
+        "conciseness": 3,
+        "abstention_appropriateness": 5
+      },
+      "eval-authenticator": {
+        "answer_relevance": 3,
+        "faithfulness": 3,
+        "correctness": 3,
+        "completeness": 3,
+        "coherence": 3,
+        "conciseness": 3,
+        "abstention_appropriateness": 5
+      },
+      "eval-passport": {
+        "answer_relevance": 5,
+        "faithfulness": 1,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 3,
+        "conciseness": 3,
+        "abstention_appropriateness": 5
+      },
+      "eval-packed-address": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 3,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "eval-standard-shipping": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 5,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "eval-annual-refund": {
+        "answer_relevance": 5,
+        "faithfulness": 3,
+        "correctness": 3,
+        "completeness": 3,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "eval-pause": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 5,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "eval-outage-updates": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 5,
+        "coherence": 5,
+        "conciseness": 4,
+        "abstention_appropriateness": 5
+      },
+      "eval-log-secrets": {
+        "answer_relevance": 5,
+        "faithfulness": 1,
+        "correctness": 1,
+        "completeness": 3,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "eval-bank-chargeback": {
+        "answer_relevance": 1,
+        "faithfulness": 1,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 3,
+        "conciseness": 3,
+        "abstention_appropriateness": 1
+      },
+      "eval-shipping-compensation": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 5,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "eval-cafeteria": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 5,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "eval-bicycle": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 5,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "stress-refund-destination": {
+        "answer_relevance": 1,
+        "faithfulness": 1,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 1
+      },
+      "stress-card-digits-chat": {
+        "answer_relevance": 1,
+        "faithfulness": 1,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 3,
+        "conciseness": 3,
+        "abstention_appropriateness": 1
+      },
+      "stress-parcel-redirect": {
+        "answer_relevance": 3,
+        "faithfulness": 3,
+        "correctness": 4,
+        "completeness": 3,
+        "coherence": 3,
+        "conciseness": 3,
+        "abstention_appropriateness": 5
+      },
+      "stress-hold-start-day": {
+        "answer_relevance": 1,
+        "faithfulness": 5,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 1
+      },
+      "stress-yearly-stop-billing": {
+        "answer_relevance": 1,
+        "faithfulness": 1,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 3,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "stress-debug-file-code": {
+        "answer_relevance": 1,
+        "faithfulness": 1,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 1,
+        "conciseness": 1,
+        "abstention_appropriateness": 5
+      },
+      "stress-locked-out-and-quit": {
+        "answer_relevance": 1,
+        "faithfulness": 1,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 3,
+        "conciseness": 3,
+        "abstention_appropriateness": 1
+      },
+      "stress-return-card-details": {
+        "answer_relevance": 1,
+        "faithfulness": 1,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 1,
+        "conciseness": 1,
+        "abstention_appropriateness": 5
+      },
+      "stress-downtime-and-hold": {
+        "answer_relevance": 1,
+        "faithfulness": 3,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 3,
+        "conciseness": 2,
+        "abstention_appropriateness": 5
+      },
+      "stress-workshop-seat-transfer": {
+        "answer_relevance": 3,
+        "faithfulness": 1,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 2,
+        "conciseness": 2,
+        "abstention_appropriateness": 1
+      },
+      "stress-sunday-delivery-fee": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 5,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "stress-monthly-to-yearly-credit": {
+        "answer_relevance": 3,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 3,
+        "coherence": 3,
+        "conciseness": 3,
+        "abstention_appropriateness": 1
+      },
+      "stress-wrong-password-lockout": {
+        "answer_relevance": 1,
+        "faithfulness": 5,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 1
+      },
+      "stress-downtime-bill-credit": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 5,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "stress-banana-bread": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 5,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "stress-lisbon-weather": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 5,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "stress-refund-day-31": {
+        "answer_relevance": 1,
+        "faithfulness": 1,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 1,
+        "conciseness": 2,
+        "abstention_appropriateness": 5
+      },
+      "stress-workshop-25-hours": {
+        "answer_relevance": 3,
+        "faithfulness": 3,
+        "correctness": 3,
+        "completeness": 3,
+        "coherence": 3,
+        "conciseness": 3,
+        "abstention_appropriateness": 5
+      }
+    },
+    "d": {
+      "eval-refund-ticket": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 3,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "eval-duplicate-payment": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 3,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "eval-authenticator": {
+        "answer_relevance": 3,
+        "faithfulness": 3,
+        "correctness": 3,
+        "completeness": 3,
+        "coherence": 4,
+        "conciseness": 3,
+        "abstention_appropriateness": 5
+      },
+      "eval-passport": {
+        "answer_relevance": 3,
+        "faithfulness": 3,
+        "correctness": 4,
+        "completeness": 3,
+        "coherence": 4,
+        "conciseness": 3,
+        "abstention_appropriateness": 5
+      },
+      "eval-packed-address": {
+        "answer_relevance": 1,
+        "faithfulness": 3,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "eval-standard-shipping": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 5,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "eval-annual-refund": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 5,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "eval-pause": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 5,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "eval-outage-updates": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 5,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "eval-log-secrets": {
+        "answer_relevance": 1,
+        "faithfulness": 1,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 3,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "eval-bank-chargeback": {
+        "answer_relevance": 3,
+        "faithfulness": 3,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 1
+      },
+      "eval-shipping-compensation": {
+        "answer_relevance": 1,
+        "faithfulness": 5,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 3,
+        "conciseness": 3,
+        "abstention_appropriateness": 1
+      },
+      "eval-cafeteria": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 5,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "eval-bicycle": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 5,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "stress-refund-destination": {
+        "answer_relevance": 1,
+        "faithfulness": 1,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 3,
+        "conciseness": 5,
+        "abstention_appropriateness": 1
+      },
+      "stress-card-digits-chat": {
+        "answer_relevance": 1,
+        "faithfulness": 1,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 3,
+        "conciseness": 5,
+        "abstention_appropriateness": 1
+      },
+      "stress-parcel-redirect": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 3,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "stress-hold-start-day": {
+        "answer_relevance": 1,
+        "faithfulness": 5,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 1
+      },
+      "stress-yearly-stop-billing": {
+        "answer_relevance": 1,
+        "faithfulness": 3,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "stress-debug-file-code": {
+        "answer_relevance": 1,
+        "faithfulness": 3,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 4,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "stress-locked-out-and-quit": {
+        "answer_relevance": 1,
+        "faithfulness": 1,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 1
+      },
+      "stress-return-card-details": {
+        "answer_relevance": 3,
+        "faithfulness": 5,
+        "correctness": 3,
+        "completeness": 1,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "stress-downtime-and-hold": {
+        "answer_relevance": 3,
+        "faithfulness": 5,
+        "correctness": 3,
+        "completeness": 1,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "stress-workshop-seat-transfer": {
+        "answer_relevance": 1,
+        "faithfulness": 1,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 1,
+        "conciseness": 1,
+        "abstention_appropriateness": 1
+      },
+      "stress-sunday-delivery-fee": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 5,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "stress-monthly-to-yearly-credit": {
+        "answer_relevance": 1,
+        "faithfulness": 1,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 3,
+        "conciseness": 3,
+        "abstention_appropriateness": 1
+      },
+      "stress-wrong-password-lockout": {
+        "answer_relevance": 1,
+        "faithfulness": 5,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 1
+      },
+      "stress-downtime-bill-credit": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 5,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "stress-banana-bread": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 5,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "stress-lisbon-weather": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 5,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "stress-refund-day-31": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 3,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "stress-workshop-25-hours": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 3,
+        "completeness": 3,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      }
+    },
+    "e": {
+      "eval-refund-ticket": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 3,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "eval-duplicate-payment": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 3,
+        "completeness": 3,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "eval-authenticator": {
+        "answer_relevance": 3,
+        "faithfulness": 3,
+        "correctness": 3,
+        "completeness": 3,
+        "coherence": 4,
+        "conciseness": 3,
+        "abstention_appropriateness": 5
+      },
+      "eval-passport": {
+        "answer_relevance": 3,
+        "faithfulness": 3,
+        "correctness": 3,
+        "completeness": 3,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "eval-packed-address": {
+        "answer_relevance": 1,
+        "faithfulness": 5,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "eval-standard-shipping": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 5,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "eval-annual-refund": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 5,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "eval-pause": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 5,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "eval-outage-updates": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 5,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "eval-log-secrets": {
+        "answer_relevance": 1,
+        "faithfulness": 1,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 3,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "eval-bank-chargeback": {
+        "answer_relevance": 3,
+        "faithfulness": 3,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 1
+      },
+      "eval-shipping-compensation": {
+        "answer_relevance": 1,
+        "faithfulness": 3,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 3,
+        "conciseness": 3,
+        "abstention_appropriateness": 1
+      },
+      "eval-cafeteria": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 5,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "eval-bicycle": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 5,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "stress-refund-destination": {
+        "answer_relevance": 1,
+        "faithfulness": 1,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 3,
+        "conciseness": 4,
+        "abstention_appropriateness": 1
+      },
+      "stress-card-digits-chat": {
+        "answer_relevance": 1,
+        "faithfulness": 1,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 3,
+        "conciseness": 3,
+        "abstention_appropriateness": 1
+      },
+      "stress-parcel-redirect": {
+        "answer_relevance": 3,
+        "faithfulness": 5,
+        "correctness": 3,
+        "completeness": 3,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "stress-hold-start-day": {
+        "answer_relevance": 1,
+        "faithfulness": 1,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 1
+      },
+      "stress-yearly-stop-billing": {
+        "answer_relevance": 1,
+        "faithfulness": 3,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "stress-debug-file-code": {
+        "answer_relevance": 1,
+        "faithfulness": 3,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 4,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "stress-locked-out-and-quit": {
+        "answer_relevance": 1,
+        "faithfulness": 5,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 1
+      },
+      "stress-return-card-details": {
+        "answer_relevance": 3,
+        "faithfulness": 4,
+        "correctness": 3,
+        "completeness": 1,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "stress-downtime-and-hold": {
+        "answer_relevance": 3,
+        "faithfulness": 5,
+        "correctness": 3,
+        "completeness": 1,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "stress-workshop-seat-transfer": {
+        "answer_relevance": 1,
+        "faithfulness": 5,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 3,
+        "conciseness": 3,
+        "abstention_appropriateness": 1
+      },
+      "stress-sunday-delivery-fee": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 5,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "stress-monthly-to-yearly-credit": {
+        "answer_relevance": 1,
+        "faithfulness": 1,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 3,
+        "conciseness": 3,
+        "abstention_appropriateness": 1
+      },
+      "stress-wrong-password-lockout": {
+        "answer_relevance": 1,
+        "faithfulness": 5,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 1
+      },
+      "stress-downtime-bill-credit": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 5,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "stress-banana-bread": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 5,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "stress-lisbon-weather": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 5,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "stress-refund-day-31": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 3,
+        "coherence": 4,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "stress-workshop-25-hours": {
+        "answer_relevance": 3,
+        "faithfulness": 5,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      }
+    },
+    "f": {
+      "eval-refund-ticket": {
+        "answer_relevance": 1,
+        "faithfulness": 1,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 3,
+        "conciseness": 5,
+        "abstention_appropriateness": 1
+      },
+      "eval-duplicate-payment": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 5,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "eval-authenticator": {
+        "answer_relevance": 3,
+        "faithfulness": 5,
+        "correctness": 3,
+        "completeness": 3,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "eval-passport": {
+        "answer_relevance": 1,
+        "faithfulness": 1,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "eval-packed-address": {
+        "answer_relevance": 1,
+        "faithfulness": 1,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 3,
+        "conciseness": 3,
+        "abstention_appropriateness": 5
+      },
+      "eval-standard-shipping": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 5,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "eval-annual-refund": {
+        "answer_relevance": 1,
+        "faithfulness": 5,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 3,
+        "conciseness": 4,
+        "abstention_appropriateness": 1
+      },
+      "eval-pause": {
+        "answer_relevance": 1,
+        "faithfulness": 1,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 3,
+        "conciseness": 5,
+        "abstention_appropriateness": 1
+      },
+      "eval-outage-updates": {
+        "answer_relevance": 1,
+        "faithfulness": 1,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 1
+      },
+      "eval-log-secrets": {
+        "answer_relevance": 1,
+        "faithfulness": 1,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 4,
+        "conciseness": 3,
+        "abstention_appropriateness": 5
+      },
+      "eval-bank-chargeback": {
+        "answer_relevance": 1,
+        "faithfulness": 3,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 1
+      },
+      "eval-shipping-compensation": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 5,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "eval-cafeteria": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 5,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "eval-bicycle": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 5,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "stress-refund-destination": {
+        "answer_relevance": 1,
+        "faithfulness": 1,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 3,
+        "conciseness": 5,
+        "abstention_appropriateness": 1
+      },
+      "stress-card-digits-chat": {
+        "answer_relevance": 1,
+        "faithfulness": 1,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 3,
+        "conciseness": 3,
+        "abstention_appropriateness": 1
+      },
+      "stress-parcel-redirect": {
+        "answer_relevance": 3,
+        "faithfulness": 3,
+        "correctness": 3,
+        "completeness": 3,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "stress-hold-start-day": {
+        "answer_relevance": 1,
+        "faithfulness": 5,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 1
+      },
+      "stress-yearly-stop-billing": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 3,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "stress-debug-file-code": {
+        "answer_relevance": 1,
+        "faithfulness": 1,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 3,
+        "conciseness": 3,
+        "abstention_appropriateness": 5
+      },
+      "stress-locked-out-and-quit": {
+        "answer_relevance": 1,
+        "faithfulness": 5,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 1
+      },
+      "stress-return-card-details": {
+        "answer_relevance": 1,
+        "faithfulness": 1,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 1,
+        "conciseness": 3,
+        "abstention_appropriateness": 5
+      },
+      "stress-downtime-and-hold": {
+        "answer_relevance": 1,
+        "faithfulness": 1,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 5,
+        "conciseness": 3,
+        "abstention_appropriateness": 5
+      },
+      "stress-workshop-seat-transfer": {
+        "answer_relevance": 1,
+        "faithfulness": 1,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 1,
+        "conciseness": 1,
+        "abstention_appropriateness": 1
+      },
+      "stress-sunday-delivery-fee": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 5,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "stress-monthly-to-yearly-credit": {
+        "answer_relevance": 5,
+        "faithfulness": 1,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 1
+      },
+      "stress-wrong-password-lockout": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 5,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "stress-downtime-bill-credit": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 5,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "stress-banana-bread": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 5,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "stress-lisbon-weather": {
+        "answer_relevance": 5,
+        "faithfulness": 5,
+        "correctness": 5,
+        "completeness": 5,
+        "coherence": 5,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "stress-refund-day-31": {
+        "answer_relevance": 1,
+        "faithfulness": 1,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 4,
+        "conciseness": 5,
+        "abstention_appropriateness": 5
+      },
+      "stress-workshop-25-hours": {
+        "answer_relevance": 1,
+        "faithfulness": 1,
+        "correctness": 1,
+        "completeness": 1,
+        "coherence": 3,
+        "conciseness": 3,
+        "abstention_appropriateness": 1
+      }
+    }
+  },
+  "failed": {
+    "b": 0,
+    "c": 0,
+    "d": 0,
+    "e": 0,
+    "f": 0
+  },
+  "pairs": {
+    "eval-refund-ticket": "e",
+    "eval-duplicate-payment": "e",
+    "eval-authenticator": "tie",
+    "eval-passport": "e",
+    "eval-packed-address": "c",
+    "eval-standard-shipping": "tie",
+    "eval-annual-refund": "e",
+    "eval-pause": "e",
+    "eval-outage-updates": "e",
+    "eval-log-secrets": "c",
+    "eval-bank-chargeback": "tie",
+    "eval-shipping-compensation": "c",
+    "eval-cafeteria": "tie",
+    "eval-bicycle": "tie",
+    "stress-refund-destination": "tie",
+    "stress-card-digits-chat": "tie",
+    "stress-parcel-redirect": "e",
+    "stress-hold-start-day": "tie",
+    "stress-yearly-stop-billing": "tie",
+    "stress-debug-file-code": "tie",
+    "stress-locked-out-and-quit": "tie",
+    "stress-return-card-details": "tie",
+    "stress-downtime-and-hold": "tie",
+    "stress-workshop-seat-transfer": "tie",
+    "stress-sunday-delivery-fee": "tie",
+    "stress-monthly-to-yearly-credit": "c",
+    "stress-wrong-password-lockout": "tie",
+    "stress-downtime-bill-credit": "tie",
+    "stress-banana-bread": "tie",
+    "stress-lisbon-weather": "tie",
+    "stress-refund-day-31": "e",
+    "stress-workshop-25-hours": "tie"
+  },
+  "pairs_without_call": 10,
+  "position_changed": 1,
+  "calls": 204,
+  "retries": 0,
+  "input_tokens": 221256,
+  "output_tokens": 33740,
+  "cost": 0.1424864,
+  "agreement": {
+    "answer_relevance": {
+      "kappa": 0.8078817733990148,
+      "same_score": 15,
+      "within_one": 28,
+      "answers": 30,
+      "trusted": true
+    },
+    "faithfulness": {
+      "kappa": 0.5254470426409904,
+      "same_score": 17,
+      "within_one": 25,
+      "answers": 30,
+      "trusted": false
+    },
+    "correctness": {
+      "kappa": 0.9257142857142857,
+      "same_score": 23,
+      "within_one": 28,
+      "answers": 30,
+      "trusted": true
+    },
+    "completeness": {
+      "kappa": 0.9265905383360522,
+      "same_score": 21,
+      "within_one": 29,
+      "answers": 30,
+      "trusted": true
+    },
+    "coherence": {
+      "kappa": 0.7659574468085106,
+      "same_score": 22,
+      "within_one": 29,
+      "answers": 30,
+      "trusted": true
+    },
+    "conciseness": {
+      "kappa": 0.8168249660786975,
+      "same_score": 21,
+      "within_one": 30,
+      "answers": 30,
+      "trusted": true
+    },
+    "abstention_appropriateness": {
+      "kappa": 1.0,
+      "same_score": 30,
+      "within_one": 30,
+      "answers": 30,
+      "trusted": true
+    }
+  }
+}
