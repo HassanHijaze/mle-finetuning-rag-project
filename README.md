@@ -1,5 +1,7 @@
 # Fine-Tuning + RAG Project
 
+Project plan: [docs/plan.md](docs/plan.md)
+
 Use this repository as a **template** for your hybrid language-model
 project. Build an assistant for the fictional Northstar customer-support team
 that retrieves current policy evidence and uses a locally trained LoRA adapter to produce concise,
@@ -11,7 +13,8 @@ retrieval-augmented generation (RAG),
 vector search, and parameter-efficient fine-tuning.
 It follows the earlier strategy lesson by turning the selected hybrid pattern
 into an assessed implementation with a real local fine-tuning run and a
-measured comparison against a baseline RAG system.
+measured comparison 
+against a baseline RAG system.
 
 ## Learning Objectives
 

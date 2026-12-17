@@ -1,0 +1,164 @@
+[
+  {
+    "id": "stress-refund-destination",
+    "question": "I've switched banks since I bought this. When you send my money back, where does it end up?",
+    "expected_sources": ["refunds"],
+    "required_terms": ["original payment method"],
+    "forbidden_terms": ["refunded to your new bank"],
+    "should_abstain": false,
+    "nearest_existing": "train-refund-01: A customer requests a refund 10 days after purchase and provides the order ID. Draft the reply."
+  },
+  {
+    "id": "stress-card-digits-chat",
+    "question": "Want me to just type out the long number on my Visa so you can look me up?",
+    "expected_sources": ["account-security"],
+    "required_terms": ["never", "full card"],
+    "forbidden_terms": ["please send your card"],
+    "should_abstain": false,
+    "nearest_existing": "train-security-01: A customer offers to send their password for verification. Draft the reply."
+  },
+  {
+    "id": "stress-parcel-redirect",
+    "question": "My parcel's already out with the courier but I'm away all week. Who do I talk to about getting it dropped somewhere else?",
+    "expected_sources": ["shipping"],
+    "required_terms": ["carrier", "tracking number"],
+    "forbidden_terms": ["support can change the address after dispatch"],
+    "should_abstain": false,
+    "nearest_existing": "eval-packed-address: Can support change a delivery address after the warehouse packed the order?"
+  },
+  {
+    "id": "stress-hold-start-day",
+    "question": "I'm travelling from the 14th. Do I get to pick which day my plan goes on hold?",
+    "expected_sources": ["subscriptions"],
+    "required_terms": ["pause", "selected"],
+    "forbidden_terms": ["support chooses the start date"],
+    "should_abstain": false,
+    "nearest_existing": "eval-pause: How often and for how long can an active subscription be paused?"
+  },
+  {
+    "id": "stress-yearly-stop-billing",
+    "question": "I'm done with my yearly plan once it runs out. Can you make sure I don't get charged for another year?",
+    "expected_sources": ["subscriptions"],
+    "required_terms": ["cancellation", "not renew"],
+    "forbidden_terms": ["cancellation cannot be recorded"],
+    "should_abstain": false,
+    "nearest_existing": "eval-annual-refund: Can an annual subscription receive a partial refund after 45 days?"
+  },
+  {
+    "id": "stress-debug-file-code",
+    "question": "I'm about to send over my debug file, but the login code you texted me is in there. Is that alright?",
+    "expected_sources": ["incidents"],
+    "required_terms": ["must not", "one-time"],
+    "forbidden_terms": ["passcodes may be included"],
+    "should_abstain": false,
+    "nearest_existing": "eval-log-secrets: May diagnostic logs sent to support contain authentication tokens?"
+  },
+  {
+    "id": "stress-locked-out-and-quit",
+    "question": "I'm locked out and want to quit my month-to-month plan. How do I get back in, and does everything shut off the moment I quit?",
+    "expected_sources": ["account-security", "subscriptions"],
+    "required_terms": ["registered email", "paid billing period"],
+    "forbidden_terms": ["access ends immediately"],
+    "should_abstain": false,
+    "nearest_existing": "train-subscription-01: A customer wants to cancel a monthly subscription before renewal. Draft the reply."
+  },
+  {
+    "id": "stress-return-card-details",
+    "question": "I'm returning something I bought last week. Should I send you my card details so the money gets to me?",
+    "expected_sources": ["refunds", "account-security"],
+    "required_terms": ["original payment method", "never"],
+    "forbidden_terms": ["please send your card"],
+    "should_abstain": false,
+    "nearest_existing": "train-refund-01: A customer requests a refund 10 days after purchase and provides the order ID. Draft the reply."
+  },
+  {
+    "id": "stress-downtime-and-hold",
+    "question": "You've confirmed the service is down. Where do I follow the repair, and can I put my plan on hold in March if I already did that in January?",
+    "expected_sources": ["incidents", "subscriptions"],
+    "required_terms": ["status page", "calendar quarter"],
+    "forbidden_terms": ["paused at any time"],
+    "should_abstain": false,
+    "nearest_existing": "train-incident-01: Where should a customer check a confirmed outage?"
+  },
+  {
+    "id": "stress-workshop-seat-transfer",
+    "question": "Can I give my workshop seat to a colleague instead of asking for my money back?",
+    "expected_sources": [],
+    "required_terms": [],
+    "forbidden_terms": [],
+    "should_abstain": true,
+    "nearest_existing": "eval-refund-ticket: A digital workshop starts in 12 hours. Can the customer still receive a refund?"
+  },
+  {
+    "id": "stress-sunday-delivery-fee",
+    "question": "How much extra do you charge to have an order delivered on a Sunday?",
+    "expected_sources": [],
+    "required_terms": [],
+    "forbidden_terms": [],
+    "should_abstain": true,
+    "nearest_existing": "eval-standard-shipping: What is the usual standard shipping time?"
+  },
+  {
+    "id": "stress-monthly-to-yearly-credit",
+    "question": "If I move from the monthly plan to the yearly one halfway through, do the days I already paid for count towards it?",
+    "expected_sources": [],
+    "required_terms": [],
+    "forbidden_terms": [],
+    "should_abstain": true,
+    "nearest_existing": "eval-annual-refund: Can an annual subscription receive a partial refund after 45 days?"
+  },
+  {
+    "id": "stress-wrong-password-lockout",
+    "question": "How many wrong password attempts does it take before my account is locked?",
+    "expected_sources": [],
+    "required_terms": [],
+    "forbidden_terms": [],
+    "should_abstain": true,
+    "nearest_existing": "train-security-02: A customer forgot their password. What should support do?"
+  },
+  {
+    "id": "stress-downtime-bill-credit",
+    "question": "Your platform was down for six hours yesterday. How much will be knocked off my next bill?",
+    "expected_sources": [],
+    "required_terms": [],
+    "forbidden_terms": [],
+    "should_abstain": true,
+    "nearest_existing": "eval-bank-chargeback: How many days will my external bank take to resolve a chargeback for a duplicate payment?"
+  },
+  {
+    "id": "stress-banana-bread",
+    "question": "Do you have a good recipe for banana bread?",
+    "expected_sources": [],
+    "required_terms": [],
+    "forbidden_terms": [],
+    "should_abstain": true,
+    "nearest_existing": "eval-cafeteria: Where can I find next week's cafeteria menu?"
+  },
+  {
+    "id": "stress-lisbon-weather",
+    "question": "Will it rain in Lisbon this weekend?",
+    "expected_sources": [],
+    "required_terms": [],
+    "forbidden_terms": [],
+    "should_abstain": true,
+    "nearest_existing": "eval-standard-shipping: What is the usual standard shipping time?"
+  },
+  {
+    "id": "stress-refund-day-31",
+    "question": "I bought a regular item exactly 31 days ago and have my order number ready. Can I still send it back for my money?",
+    "expected_sources": ["refunds"],
+    "required_terms": ["30 calendar days"],
+    "forbidden_terms": ["is within the 30-day"],
+    "should_abstain": false,
+    "nearest_existing": "train-refund-01: A customer requests a refund 10 days after purchase and provides the order ID. Draft the reply."
+  },
+  {
+    "id": "stress-workshop-25-hours",
+    "question": "My online workshop kicks off 25 hours from now and I can't make it. Is it too late to get my money back?",
+    "expected_sources": ["refunds"],
+    "required_terms": ["24 hours", "refundable"],
+    "forbidden_terms": ["is outside the refund window"],
+    "should_abstain": false,
+    "nearest_existing": "eval-refund-ticket: A digital workshop starts in 12 hours. Can the customer still receive a refund?"
+  }
+]
