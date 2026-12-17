@@ -2,18 +2,22 @@
 
 import json
 import sys
+from collections.abc import Sequence
 from contextlib import closing
 from pathlib import Path
 
 import click
 
-from . import datasets, metrics, plots
+from . import datasets, metrics, plots, systems
 from .config import REPORTED_K, SEEDS, TOP_K, Settings
 from .datasets import EvalCase
 from .index import MiniLMEmbedder, PolicyIndex, build_index
+from .prompts import PromptTemplate, few_shot_examples
 from .retrieval import Hit, Retriever, load_threshold
+from .systems import AnswerPath, AnswerRecord, SharedRetrieval, SystemName
 
 CASE_FILES = ("cases.json", "stress.json")
+DEMO_SIMILARITY_LIMIT = 0.8
 
 
 def save_json(path: Path, content: object) -> None:
@@ -37,7 +41,7 @@ def print_hits(hits: list[Hit]) -> None:
 
 @click.group()
 def main() -> None:
-    """Northstar support assistant: data checks, retrieval and adapter training."""
+    """Northstar support assistant: data checks, retrieval, adapter training and answers."""
     # Windows consoles may not use UTF-8 by default.
     sys.stdout.reconfigure(encoding="utf-8")
 
@@ -282,3 +286,105 @@ def reload_check(seed: int) -> None:
     click.echo(f"Reload:          {'OK' if result.matches else 'FAILED'}")
     if not result.matches:
         raise click.exceptions.Exit(1)
+
+
+@main.command("demo-check")
+def demo_check() -> None:
+    """Check that the demo questions are new: below 0.8 similarity to all other questions."""
+    settings = Settings.load()
+    demo = json.loads(settings.demo_questions.read_text(encoding="utf-8"))
+    others = {example.id: example.question for example in datasets.load_training(settings.training_file)}
+    for name in CASE_FILES:
+        others |= {case.id: case.question for case in datasets.load_cases(settings.evaluation / name)}
+    embedder = MiniLMEmbedder(settings.embedding_model, settings.embedding_revision)
+    nearest = datasets.nearest_training({row["id"]: row["question"] for row in demo}, others, embedder)
+    for pair in nearest:
+        click.echo(f"{pair.similarity:.2f}  {pair.case_id}  closest: {pair.training_id}")
+    if any(pair.similarity >= DEMO_SIMILARITY_LIMIT for pair in nearest):
+        raise click.ClickException(f"A demo question reaches {DEMO_SIMILARITY_LIMIT} similarity")
+
+
+def answer_question(
+    names: Sequence[SystemName], question: str, seed: int | None
+) -> tuple[SharedRetrieval | None, list[AnswerRecord]]:
+    """Retrieve once, load only the models that are needed, and run each system."""
+    from .generation import ModelGenerator
+
+    settings = Settings.load()
+    chosen = [systems.SYSTEMS[name] for name in names]
+    examples = few_shot_examples(datasets.load_training(settings.training_file))
+    path = AnswerPath(PromptTemplate.load(settings.prompt_file), examples)
+
+    retrieval = None
+    if any(system.retrieval for system in chosen):
+        with closing(open_index(settings)) as index:
+            threshold = load_threshold(settings.reports / "threshold.json", index.fingerprint)
+            retrieval = systems.retrieve_once(Retriever(index), question, threshold)
+
+    base = ModelGenerator.base(settings) if any(not system.adapter for system in chosen) else None
+    adapter = ModelGenerator.adapter(settings, seed) if any(system.adapter for system in chosen) else None
+    records = [
+        path.answer(
+            system,
+            question,
+            adapter if system.adapter else base,
+            retrieval if system.retrieval else None,
+            seed if system.adapter else None,
+        )
+        for system in chosen
+    ]
+    return retrieval, records
+
+
+def print_evidence(retrieval: SharedRetrieval | None) -> None:
+    if retrieval is None:
+        click.echo("Evidence:  none, this system does not retrieve")
+        return
+    gated = retrieval.gated
+    click.echo(f"Gate:      {gated.status} (best score {gated.hits[0].score:.3f}, threshold {gated.threshold:.3f})")
+    click.echo("Evidence:")
+    print_hits(gated.hits)
+
+
+def print_record(record: AnswerRecord) -> None:
+    seed = f", seed {record.seed}" if record.seed else ""
+    reason = f" ({record.reason})" if record.reason else ""
+    raw = "(model not called)" if record.raw_output is None else record.raw_output
+    if record.error:
+        raw = f"(none) {record.error}"
+    click.echo(f"\n({record.system}) {systems.SYSTEMS[record.system].title}{seed}")
+    click.echo(f"  Status:  {record.status}{reason}")
+    click.echo(f"  Raw:     {raw}")
+    click.echo(f"  Final:   {record.final_answer or '(none)'}")
+    cited = ", ".join(record.cited_ids) or "none"
+    click.echo(f"  Cited:   {cited}{' (added by the fix)' if record.citation_fixed else ''}")
+    click.echo(
+        f"  Latency: {record.latency_seconds:.2f} s, tokens: {record.prompt_tokens or 0} in, "
+        f"{record.output_tokens or 0} out"
+    )
+
+
+@main.command("ask")
+@click.option("--system", "name", type=click.Choice(list(systems.SYSTEMS)), required=True)
+@click.option("--seed", type=click.Choice(SEEDS), help="Adapter seed, needed for systems d and e.")
+@click.argument("question")
+def ask(name: SystemName, seed: int | None, question: str) -> None:
+    """Answer one QUESTION with one system."""
+    if systems.SYSTEMS[name].adapter != (seed is not None):
+        raise click.UsageError("--seed is needed for systems d and e, and only for them")
+    retrieval, records = answer_question([name], question, seed)
+    click.echo(f"Question:  {question}")
+    print_evidence(retrieval)
+    print_record(records[0])
+
+
+@main.command("compare")
+@click.option("--seed", type=click.Choice(SEEDS), default=1, show_default=True, help="Adapter seed for d and e.")
+@click.argument("question")
+def compare(seed: int, question: str) -> None:
+    """Answer one QUESTION with all six systems on the same evidence."""
+    retrieval, records = answer_question(list(systems.SYSTEMS), question, seed)
+    click.echo(f"Question:  {question}")
+    print_evidence(retrieval)
+    for record in records:
+        print_record(record)

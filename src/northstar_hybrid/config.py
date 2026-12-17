@@ -15,6 +15,11 @@ SEEDS = (1, 2, 3, 4, 5)
 
 DEFAULT_MAX_NEW_TOKENS = 80
 
+# Fixed by docs/plan.md.
+PROMPT_LIMIT = 256
+FEW_SHOT_PROMPT_LIMIT = 640
+TIMEOUT_SECONDS = 120.0
+
 
 @dataclass(frozen=True)
 class TrainingConfig:
@@ -108,6 +113,10 @@ class Settings:
     @property
     def prompt_file(self) -> Path:
         return self.root / "prompts" / "answer_prompt_v1.md"
+
+    @property
+    def demo_questions(self) -> Path:
+        return self.root / "data" / "demo" / "demo_questions.json"
 
     def adapter_dir(self, seed: int) -> Path:
         return self.root / "artifacts" / "adapters" / f"seed-{check_seed(seed)}"

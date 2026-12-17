@@ -114,4 +114,7 @@ def test_generate_returns_only_the_new_text(tokenizer, ends):
     reply += [tokenizer.eos_token_id] if ends else []
     model = SimpleNamespace(device="cpu", generate=lambda **kwargs: torch.tensor([prompt + reply]))
 
-    assert generation.generate(model, tokenizer, prompt, max_new_tokens=80) == ("Answer", ends)
+    result = generation.generate(model, tokenizer, prompt, max_new_tokens=80)
+
+    assert (result.text, result.finished) == ("Answer", ends)
+    assert result.output_tokens == len(reply)

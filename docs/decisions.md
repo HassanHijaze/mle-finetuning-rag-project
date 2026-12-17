@@ -234,3 +234,38 @@ Add new entries at the bottom. Do not rewrite old ones: if a decision changes, a
 - **Why:** This machine has no supported GPU, and the model and data are small.
 - **Not picked:** A cloud GPU, because it adds setup and cost for a short run.
 - **Evidence:** PyTorch 2.15.0 reports no CUDA and no MPS here. Results on another device can differ slightly.
+
+## 32. Order of the answer path (2026-12-17)
+
+- **Decision:** Every RAG system runs the same steps in the same order:
+  1. Retrieve once per question and share the result between all systems.
+  2. Gate: below the threshold, return the fixed refusal text without calling the model.
+  3. Generate.
+  4. Refusal check (decision 6). A refusal is neither fixed nor rejected.
+  5. Read the citations.
+  6. Citation fix, only for (c), (e) and (f).
+  7. Validate: an invented citation or no citation means "rejected".
+- **Why:** With one order, two systems can differ only by the model, the examples or the fix. The refusal check comes before the citation steps because a refusal has nothing to cite.
+- **Not picked:** Retrieving separately for each system, because the evidence could then differ. Validating before the fix, because the fix would have no effect.
+- **Evidence:** `tests/test_systems.py` checks every step. (a) has no evidence, so it has no gate and no citation check; only refusals and failures are detected.
+
+## 33. How citations are read (2026-12-17)
+
+- **Decision:** A citation is an ID in square brackets made of letters, digits, `-`, `_` or `#`, such as `[refunds]`. Several IDs may share one pair of brackets, separated by commas or semicolons. Upper and lower case are treated alike. If any cited ID is not among the retrieved documents, the answer is rejected, even when another citation is valid.
+- **Why:** The rule must be strict enough to catch invented sources, but must not reject an answer for `[Refunds]` instead of `[refunds]`.
+- **Not picked:** Treating every bracket as a citation, because text such as `[your name here]` is not a source. Removing only the invented IDs, because that would hide a failure.
+- **Evidence:** Written before any system was run. Known limit: a source written as a title with spaces, such as `[Shipping Policy]`, does not count as a citation, so the fix adds one in (c), (e) and (f), while (b) and (d) are rejected for having none.
+
+## 34. Failure details and latency (2026-12-17, adds to decision 17)
+
+- **Decision:** An answer is "failed" for one of three reasons: `exception` (including a prompt over its limit), `empty_output` (nothing or only whitespace) or `timeout` (generation reaches 120 seconds). Raw output is kept whenever there is any. Latency is retrieval plus generation; model loading and one short warm-up run are excluded.
+- **Why:** The report needs to say why an answer failed. Without a warm-up, the first question would look slower than the rest.
+- **Not picked:** Stopping the whole run at the first failure, because the other answers are still valid. Counting an answer cut at the token limit as a failure, because the plan does not define it as one.
+- **Evidence:** `tests/test_systems.py` checks each reason.
+
+## 35. Demo questions (2026-12-17)
+
+- **Decision:** `data/demo/demo_questions.json` has four new questions: one supported, one supported in casual wording, one off-topic and one near-miss. They are for demonstration only and are never scored.
+- **Why:** Milestone 3 has to show the systems working without touching the evaluation data.
+- **Not picked:** Using evaluation cases as examples, because we would see results before the final run. Choosing questions after seeing the answers, because that would show only good ones.
+- **Evidence:** Written before any system was run. `python -m northstar_hybrid demo-check` shows that each question is below 0.8 similarity to every training, evaluation and stress question.
