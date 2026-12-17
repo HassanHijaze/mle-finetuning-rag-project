@@ -1,0 +1,73 @@
+{
+  "date": "2026-12-17",
+  "commit": "9f4d0003b85e372d9f3906af9944197f0c3353f5",
+  "uncommitted_files": [
+    "docs/decisions.md",
+    "pyproject.toml",
+    "src/northstar_hybrid/cli.py",
+    "src/northstar_hybrid/config.py",
+    "src/northstar_hybrid/plots.py",
+    "src/northstar_hybrid/prompts.py",
+    "src/northstar_hybrid/systems.py",
+    "uv.lock",
+    "src/northstar_hybrid/benchmark.py",
+    "src/northstar_hybrid/regression.py",
+    "src/northstar_hybrid/report.py",
+    "src/northstar_hybrid/scoring.py",
+    "tests/test_regression.py",
+    "tests/test_report.py",
+    "tests/test_scoring.py"
+  ],
+  "hardware": "AMD Ryzen 5 5500, 12 logical cores, Windows 11; model on cpu",
+  "libraries": {
+    "python": "3.13.18",
+    "torch": "2.15.0",
+    "transformers": "5.22.0",
+    "peft": "0.21.2",
+    "numpy": "2.5.4"
+  },
+  "sha256": {
+    "data/evaluation/cases.json": "96a9338946b68411d54131e1568e91a844a2d4652cad9a77cb4b1e44a67169f0",
+    "data/evaluation/stress.json": "cf47ce39d71a13eaf9030b8b1441477549398cfb408ed6573b0fdbf1bec9fca6",
+    "data/evaluation/reference_answers.json": "7b8f5880bacba21a19e91b5fccff86563a793139d0ace7de31f9b0e405ce4450",
+    "data/evaluation/general_instructions.json": "5b407f37dd53aa9c54005daed69805959a14f5cd5a5d6300cf7c164790a1da6f",
+    "data/evaluation/arc_easy_subset.json": "81774e92a92c8bff01659879fd5d52da56e4e38b7c69bfa32494a08fb65bef12",
+    "data/training/instruction_examples.jsonl": "a842ca7e98e2f0e37877f0c6d8d60b62479b217e1e0338ef0187b9fd6e65de07",
+    "prompts/answer_prompt_v1.md": "f2161ef8a09b54045fa1032382d5fdc7d7d943dead09726ed0a941a8ba8086a2",
+    "eval/judge_rubric.md": "501552cf7caee0a903b19fd4f5201685c7a37ba48e9059a2330778687c344c91",
+    "reports/evaluation_report.template.md": "5c8f7fa7edefd7f242ba7960bb043c3734f0a174948f8dd2064a8b82ef8973cc",
+    "reports/milestone1/threshold.json": "b6f5bb4c1edd363354fc21df43313721630aeb090a3bb60aff1d2dfb86744166"
+  },
+  "threshold": 0.3626536700331272,
+  "max_new_tokens": 80,
+  "trainable_parameters": 460800,
+  "total_parameters": 134975808,
+  "base_model_bytes": 269060552,
+  "adapters": {
+    "1": {
+      "training_seconds": 90.9238037999603,
+      "final_loss": 0.5577432340942323,
+      "size_bytes": 1858776
+    },
+    "2": {
+      "training_seconds": 91.6350678000017,
+      "final_loss": 0.5598356707487255,
+      "size_bytes": 1858776
+    },
+    "3": {
+      "training_seconds": 91.76370980002685,
+      "final_loss": 0.5673754636663944,
+      "size_bytes": 1858776
+    },
+    "4": {
+      "training_seconds": 92.11339949996909,
+      "final_loss": 0.5623917609918863,
+      "size_bytes": 1858776
+    },
+    "5": {
+      "training_seconds": 90.0441730999737,
+      "final_loss": 0.5612322390079498,
+      "size_bytes": 1858776
+    }
+  }
+}

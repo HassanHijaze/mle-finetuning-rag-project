@@ -41,7 +41,7 @@ def print_hits(hits: list[Hit]) -> None:
 
 @click.group()
 def main() -> None:
-    """Northstar support assistant: data checks, retrieval, adapter training and answers."""
+    """Northstar support assistant: data checks, retrieval, adapter training, answers and evaluation."""
     # Windows consoles may not use UTF-8 by default.
     sys.stdout.reconfigure(encoding="utf-8")
 
@@ -388,3 +388,133 @@ def compare(seed: int, question: str) -> None:
     print_evidence(retrieval)
     for record in records:
         print_record(record)
+
+
+@main.command("freeze-check")
+def freeze_check() -> None:
+    """Compare the SHA-256 of every frozen input with the decisions log."""
+    from . import benchmark
+
+    for name, value in benchmark.verify_freeze(Settings.load().root).items():
+        click.echo(f"OK  {value[:12]}...  {name}  (decision {benchmark.FREEZE[name]})")
+
+
+@main.command("evaluate")
+@click.option("--fresh", is_flag=True, help="Generate all answers again instead of using the saved runs.")
+def evaluate(fresh: bool) -> None:
+    """Run the benchmark on all 32 cases, score it and apply the decision rule. Needs no API key."""
+    from . import benchmark, report
+
+    settings = Settings.load()
+    hashes = benchmark.verify_freeze(settings.root)
+    cases = benchmark.all_cases(settings)
+    embedder = MiniLMEmbedder(settings.embedding_model, settings.embedding_revision)
+
+    manifest_path = settings.runs / "manifest.json"
+    if fresh or not manifest_path.exists():
+        manifest_path.unlink(missing_ok=True)
+        benchmark.run_everything(settings, embedder, hashes, cases, log=click.echo)
+    else:
+        click.echo("Using the saved runs in reports/runs/. Use --fresh to generate them again")
+    manifest = benchmark.Manifest.model_validate_json(manifest_path.read_text(encoding="utf-8"))
+    if manifest.sha256 != hashes:
+        raise click.ClickException("The saved runs used other inputs")
+    checks = json.loads((settings.runs / "checks.json").read_text(encoding="utf-8"))
+    records = {name: benchmark.load_run(settings, name) for name in benchmark.RUNS}
+    references = benchmark.load_references(settings)
+    results = benchmark.score_everything(cases, records, references, checks, manifest, embedder)
+
+    click.echo(f"\n{'run':9} {'accuracy':>8} {'coverage':>8} {'faithful':>8} {'style':>6} {'forbidden':>9} {'seconds':>7}")
+    for name, run in results.runs.items():
+        click.echo(
+            f"{name:9} {run.decision_accuracy:>8.3f} {run.coverage:>8.3f} {run.faithfulness:>8.3f} "
+            f"{run.style:>6.3f} {run.forbidden:>9.3f} {run.latency:>7.2f}"
+        )
+    click.echo(f"\nMedian seed: {results.median_seed}")
+    for condition in results.verdict.conditions:
+        click.echo(
+            f"Condition {condition.number}: {condition.reference:.3f} -> {condition.candidate:.3f}  "
+            f"{'pass' if condition.passed else 'fail'}"
+        )
+    click.echo(f"Verdict: {results.verdict.verdict}")
+
+    folder = settings.benchmark_reports
+    save_json(folder / "results.json", results.model_dump())
+    plots.plot_scoreboard(report.scoreboard_rows(results), folder / "scoreboard.png")
+    click.echo("Saved reports/milestone4/scoreboard.png")
+
+
+@main.command("review-sheets")
+def review_sheets() -> None:
+    """Write the sheets for the human review. Existing sheets are never overwritten."""
+    from . import benchmark
+
+    settings = Settings.load()
+    folder = settings.benchmark_reports
+    results = benchmark.Results.model_validate_json((folder / "results.json").read_text(encoding="utf-8"))
+    cases = benchmark.all_cases(settings)
+    records = {name: benchmark.load_run(settings, name) for name in benchmark.RUNS}
+    labels, key = benchmark.label_rows(settings, cases, records, results.median_seed)
+    sheets = {
+        "hand_labels.csv": labels,
+        "hand_labels_key.csv": key,
+        "reading_sheet.csv": benchmark.reading_rows(settings, cases, records, results.median_seed),
+    }
+    existing = [name for name in sheets if (folder / name).exists()]
+    if existing:
+        raise click.ClickException(f"Not overwritten, they may hold hand-written notes: {', '.join(existing)}")
+    for name, rows in sheets.items():
+        benchmark.write_csv(folder / name, rows)
+        click.echo(f"Saved reports/milestone4/{name} ({len(rows)} rows)")
+
+
+@main.command("judge")
+def judge_command() -> None:
+    """Optional: score the answers with the LLM judge. Needs OPENAI_API_KEY unless the replies are saved."""
+    from . import benchmark, judge
+
+    settings = Settings.load()
+    benchmark.verify_freeze(settings.root)
+    folder = settings.benchmark_reports
+    labels = judge.load_labels(folder)  # the hand labels must be complete before the first call
+    results = benchmark.Results.model_validate_json((folder / "results.json").read_text(encoding="utf-8"))
+    cases = benchmark.all_cases(settings)
+    records = {name: benchmark.load_run(settings, name) for name in benchmark.RUNS}
+    replies = judge.run_judge(
+        settings, cases, records, results.median_seed, lambda: judge.openai_client(settings.root),
+        folder / "judge.jsonl", log=click.echo,
+    )
+    judged = judge.summarise_judge(cases, records, results, replies, labels)
+    judge.save_results(folder / "judge_results.json", judged)
+
+    click.echo(f"\n{'criterion':28}" + "".join(f"{f'({letter})':>6}" for letter in judged.averages) + "  kappa")
+    for criterion, means in judged.means.items():
+        agreement = judged.agreement[criterion]
+        kappa = "n/a" if agreement.kappa is None else f"{agreement.kappa:.2f}"
+        trust = "ok" if agreement.trusted else "direction only"
+        click.echo(f"{criterion:28}" + "".join(f"{mean:>6.2f}" for mean in means.values()) + f"  {kappa} {trust}")
+    click.echo(f"{'average':28}" + "".join(f"{mean:>6.2f}" for mean in judged.averages.values()))
+    winners = list(judged.pairs.values())
+    click.echo("\nPairs: " + ", ".join(f"{name} {winners.count(name)}" for name in ("c", "e", "tie", "judge failed")))
+    click.echo(f"Judge failed, pointwise: {judged.failed}")
+    click.echo(
+        f"{judged.calls} calls ({judged.retries} retries), {judged.input_tokens:,} input and "
+        f"{judged.output_tokens:,} output tokens, at most ${judged.cost:.3f}"
+    )
+
+
+@main.command("report")
+def report_command() -> None:
+    """Fill the report template from the saved results and reports/milestone4/narrative.toml."""
+    from . import benchmark, report
+
+    settings = Settings.load()
+    results_path = settings.benchmark_reports / "results.json"
+    results = benchmark.Results.model_validate_json(results_path.read_text(encoding="utf-8"))
+    records = {name: benchmark.load_run(settings, name) for name in benchmark.RUNS}
+    text = report.build_report(
+        settings, benchmark.all_cases(settings), records, results, report.load_narrative(settings),
+        report.load_judge(settings), report.load_notes(settings),
+    )
+    (settings.root / "reports" / "evaluation_report.md").write_text(text, encoding="utf-8", newline="\n")
+    click.echo(f"Saved reports/evaluation_report.md ({text.count(report.PENDING)} pending values)")

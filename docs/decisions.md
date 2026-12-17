@@ -269,3 +269,53 @@ Add new entries at the bottom. Do not rewrite old ones: if a decision changes, a
 - **Why:** Milestone 3 has to show the systems working without touching the evaluation data.
 - **Not picked:** Using evaluation cases as examples, because we would see results before the final run. Choosing questions after seeing the answers, because that would show only good ones.
 - **Evidence:** Written before any system was run. `python -m northstar_hybrid demo-check` shows that each question is below 0.8 similarity to every training, evaluation and stress question.
+
+## 36. Benchmark details fixed before the run (2026-12-17)
+
+- **Decision:** These points were open or could be read in two ways. None of them changes the plan.
+  - **Median seed:** rank the 5 seeds by the decision accuracy of (e), best first. Ties go to the higher coverage of (e), then to the lower seed number. The third seed is the median seed, also for (d).
+  - **(c) and (e):** they reuse the raw outputs of (b) and (d) and apply only the citation fix. The raw text is therefore identical, and so is the latency.
+  - **Coverage** counts required terms only in answers with the status "answered".
+  - **Forbidden claims** are counted in the final text whatever its status, so a rejected answer can still contain one.
+  - **Citation faithfulness:** a supported case needs the status "answered". A refusal does not pass, even if it cites a source.
+  - **Style:** citation markers do not count as words. A sentence ends at `.`, `!` or `?` before a space, or at a line break. Hedge words match as whole words. The rate is over all 32 cases.
+  - **ROUGE-L and similarity:** ROUGE-L is the F-measure without stemming. Both compare the final text with the reference answer, including citations.
+  - **Perplexity:** the exponential of the mean loss per token over all reference answers whose case passes the threshold. The prompt is the one of (b). The end token is not counted.
+  - **Hand labels:** one generator, `random.Random(7)`, draws 6 case IDs for each of (b), (c), (d), (e) and (f), in that order and in the order of the case files, and then shuffles the 30 rows.
+- **Why:** Each point could move a number. Fixing them after seeing results would let us choose the number we like.
+- **Not picked:** Generating (c) and (e) again, because greedy decoding gives the same text and only costs time. Checking refusals for citations, because a refusal of an answerable question is a wrong decision.
+- **Evidence:** No evaluation case had been answered by any system when this was written. Three inputs had no SHA-256 in this log, so they are recorded here (LF). Git shows no change to them since their first commit, and all five adapters recorded the same training data hash: `cases.json` `96a9338946b68411d54131e1568e91a844a2d4652cad9a77cb4b1e44a67169f0`, `instruction_examples.jsonl` `a842ca7e98e2f0e37877f0c6d8d60b62479b217e1e0338ef0187b9fd6e65de07`, `reports/milestone1/threshold.json` `b6f5bb4c1edd363354fc21df43313721630aeb090a3bb60aff1d2dfb86744166`.
+
+## 37. Reference answers checked by a person (2026-12-17, completes decision 12)
+
+- **Decision:** Reference answers checked by Hassan before the first run, 2026-12-17; no edits.
+- **Why:** An AI assistant drafted them, and decision 12 asks for a human check before the first run.
+- **Not picked:** Relying on the automatic Layer 1 checks alone, because they cannot tell whether an answer is correct.
+- **Evidence:** Hassan's statement. This entry was written after the run, because the check had not been logged. The file still has the SHA-256 from decision 12.
+
+## 38. Judge details fixed before the first call (2026-12-17)
+
+- **Decision:** The judge follows `eval/judge_rubric.md`. These technical points were open:
+  - **Strict JSON:** a reply must be one JSON object and nothing else. Text or code fences around it make the reply invalid. OpenAI's own JSON mode is not used, because the rubric does not mention it.
+  - **Saved replies:** every reply is stored in `reports/milestone4/judge.jsonl`. A later run reuses them, so each score is asked for only once.
+  - **Cost:** calculated from the token counts at the prices in decision 19, without the discount for cached input. It is therefore an upper limit.
+  - **Judge average in the scoreboard:** the mean of the seven criterion means of one system.
+- **Why:** Each point could change a score, a failure count or the reported cost.
+- **Not picked:** Removing code fences before parsing, because it would hide invalid output. Asking again and keeping the better reply, because it would be choosing results.
+- **Evidence:** The 30 hand labels were complete before this entry and before any judge call. The notes in `reading_sheet.csv` were still empty.
+
+## 39. Reading notes were complete before the judge ran (2026-12-17, corrects decision 38)
+
+- **Decision:** The notes in `reading_sheet.csv` count as written without knowledge of the judge scores.
+- **Why:** Decision 38 says that the notes were still empty. That was true when the sheets were checked, but they were filled in shortly after.
+- **Not picked:** Changing decision 38, because old entries are not rewritten.
+- **Evidence:** The sheet was saved at 11:24 on 17 December 2026. The file with the judge replies was completed at 11:28, and the scores were shown only after that.
+
+## 40. Who wrote the hand labels and the reading notes (2026-12-17, adds to decisions 21 and 39)
+
+- **Decision:** The final labels in `hand_labels.csv` are used as they are, and the help from Claude is stated in the report:
+  - **Hand labels:** the 30 answers were scored by Hassan. After the scoring was finished, Claude pointed out a rubric slip and changed 5 faithfulness scores at Hassan's request: L05 from 2 to 1; L06, L07 and L15 from 2 to 5; L29 from 1 to 5. No other label was changed.
+  - **Reading notes:** the notes in `reading_sheet.csv` were drafted with Claude and reviewed by Hassan.
+- **Why:** The rubric gives a refusal that makes no policy claim a 5 on faithfulness. This covers L06, L07, L15 and L29. L05 is not a refusal: it contradicts the evidence, which the rubric scores as 1.
+- **Not picked:** Going back to the first scores because they agree better with the judge, because that would be choosing labels by their result.
+- **Evidence:** Hassan's statement. The label file was saved at 11:20, before the first judge call. The change lowers κ for faithfulness from 0.78 to 0.53, so the judge is "direction only" on that criterion instead of "ok". The verdict does not use labels, notes or the judge.

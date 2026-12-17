@@ -111,6 +111,14 @@ class Settings:
         return self.root / "reports" / "milestone2"
 
     @property
+    def runs(self) -> Path:
+        return self.root / "reports" / "runs"
+
+    @property
+    def benchmark_reports(self) -> Path:
+        return self.root / "reports" / "milestone4"
+
+    @property
     def prompt_file(self) -> Path:
         return self.root / "prompts" / "answer_prompt_v1.md"
 
