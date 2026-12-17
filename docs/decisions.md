@@ -202,3 +202,35 @@ Add new entries at the bottom. Do not rewrite old ones: if a decision changes, a
 - **Why:** A new model version would change the scores and make the threshold wrong.
 - **Not picked:** The latest version, because results could change without notice. A GPU, because 16 chunks do not need one and small numeric differences could move scores.
 - **Evidence:** It is the revision used in the reference run. `threshold.json` stores a fingerprint of the model and the indexed text, and retrieval stops if they no longer match.
+
+## 28. Training configuration, fixed before the first run (2026-12-17)
+
+- **Decision:** One configuration for all seeds, kept in code:
+  - Base model `HuggingFaceTB/SmolLM2-135M-Instruct` at revision `12fd25f77366fa6b3b4b768ec3050bf629380bac`, in 32-bit precision
+  - LoRA on `q_proj` and `v_proj`, rank 8, alpha 16, dropout 0.05
+  - 8 epochs, learning rate 2e-4 (constant), AdamW with weight decay 0.01, batch size 1, limit of 256 tokens per example
+  - Seeds 1 to 5 (decision 23). The seed sets the LoRA starting weights, the dropout and the order of examples in each epoch.
+- **Why:** It matches the reference configuration, so differences in results come from our design, not from tuning.
+- **Not picked:** Tuning epochs or learning rate, because the only labelled data outside training is the frozen evaluation data. Early stopping on a validation split, because 16 examples are too few to split. Reading these values from `.env`, because a local change would go unnoticed; `RANDOM_SEED` there is not used and asking for it is an error.
+- **Evidence:** None yet; written before the first run. On this date the pinned revision is also the newest one on Hugging Face. Lecture 5.5 gives 1 to 3 epochs as typical, so 8 epochs may overfit.
+
+## 29. Chat template and end token (2026-12-17)
+
+- **Decision:** One function builds the prompt for training and inference from `prompts/answer_prompt_v1.md` and the model's own chat template. In training, the answer and the end token `<|im_end|>` follow that prompt. The line break that the template adds after the end token is left out.
+- **Why:** A different format in training would be a different input. The end token teaches the model to stop, and nothing after it is ever generated.
+- **Not picked:** A separate training template, because the two could drift apart. Leaving out the end token, because answers would run on to the token limit.
+- **Evidence:** `tests/test_prompts.py` checks that a training example starts with exactly the inference prompt, and that prompt, answer and end token match the full chat template.
+
+## 30. Loss on the answer only (2026-12-17)
+
+- **Decision:** Prompt tokens get the label -100. Only the answer and the end token count towards the loss.
+- **Why:** The model should learn to write answers, not to repeat policies and questions.
+- **Not picked:** Loss on the whole text, because most tokens are prompt and the model would spend its training on them.
+- **Evidence:** `tests/test_training.py` checks that exactly the prompt tokens are masked. Lecture 5.5 recommends this.
+
+## 31. Training on the CPU (2026-12-17)
+
+- **Decision:** All five adapters are trained on the CPU. The code uses CUDA or Apple MPS when available, and every summary records the device.
+- **Why:** This machine has no supported GPU, and the model and data are small.
+- **Not picked:** A cloud GPU, because it adds setup and cost for a short run.
+- **Evidence:** PyTorch 2.15.0 reports no CUDA and no MPS here. Results on another device can differ slightly.

@@ -1,4 +1,4 @@
-"""Command line for Milestone 1. Run every command from the project root."""
+"""Command line. Run every command from the project root."""
 
 import json
 import sys
@@ -7,8 +7,8 @@ from pathlib import Path
 
 import click
 
-from . import datasets, metrics
-from .config import REPORTED_K, TOP_K, Settings
+from . import datasets, metrics, plots
+from .config import REPORTED_K, SEEDS, TOP_K, Settings
 from .datasets import EvalCase
 from .index import MiniLMEmbedder, PolicyIndex, build_index
 from .retrieval import Hit, Retriever, load_threshold
@@ -37,7 +37,7 @@ def print_hits(hits: list[Hit]) -> None:
 
 @click.group()
 def main() -> None:
-    """Northstar support assistant: data checks and retrieval."""
+    """Northstar support assistant: data checks, retrieval and adapter training."""
     # Windows consoles may not use UTF-8 by default.
     sys.stdout.reconfigure(encoding="utf-8")
 
@@ -193,49 +193,8 @@ def threshold_command() -> None:
             "stress_cases": stress_rows,
         },
     )
-    plot_threshold(rows(cases), choice.threshold, settings.reports / "threshold.png")
-
-
-def plot_threshold(rows: list[dict], threshold: float, path: Path) -> None:
-    """Plot the top score of every cases.json question by type, with the threshold line."""
-    import matplotlib
-
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-
-    ink, muted = "#191919", "#666666"
-    styles = {
-        "supported": ("#257de0", "o", "Supported"),
-        "near-miss": ("#f47230", "D", "Near-miss"),
-        "off-topic": ("#00b894", "s", "Off-topic"),
-    }
-    figure, axes = plt.subplots(figsize=(8, 5.2), layout="constrained")
-    for kind, (color, marker, label) in styles.items():
-        points = [(row["top_score"], y) for y, row in enumerate(rows) if row["type"] == kind]
-        x, y = zip(*points, strict=True)
-        axes.scatter(x, y, s=70, color=color, marker=marker, label=label, zorder=3)
-    for y, row in enumerate(rows):
-        axes.annotate(
-            f"{row['top_score']:.2f}", (row["top_score"], y), xytext=(9, 0),
-            textcoords="offset points", va="center", fontsize=8, color=muted,
-        )
-    axes.axvline(threshold, color=ink, linewidth=1.5, linestyle="--", zorder=2)
-    axes.annotate(
-        f"Threshold {threshold:.3f}", (threshold, 1), xycoords=("data", "axes fraction"),
-        xytext=(0, 4), textcoords="offset points", ha="center", fontsize=9, color=ink,
-    )
-    axes.set_yticks(range(len(rows)), [row["id"] for row in rows], fontsize=9, color=ink)
-    axes.invert_yaxis()
-    axes.set_xlim(0, 1)
-    axes.set_xlabel("Cosine similarity of the best chunk", color=muted)
-    axes.set_title("Top retrieval score of each question in cases.json", color=ink, loc="left", pad=22)
-    axes.grid(axis="x", color="#e5e5e5", linewidth=0.8)
-    axes.tick_params(length=0, colors=muted)
-    axes.spines[:].set_visible(False)
-    axes.legend(loc="lower right", frameon=False, labelcolor=ink, fontsize=9)
-    figure.savefig(path, dpi=150, facecolor="white")
-    plt.close(figure)
-    click.echo(f"Saved {path.relative_to(Path.cwd()).as_posix()}")
+    plots.plot_threshold(rows(cases), choice.threshold, settings.reports / "threshold.png")
+    click.echo("Saved reports/milestone1/threshold.png")
 
 
 @main.command("retrieval-eval")
@@ -266,3 +225,60 @@ def retrieval_eval() -> None:
             for case_id, sources in row["missed"].items():
                 click.echo(f"  {name}, k={row['k']}: {case_id} misses {', '.join(sources)}")
     save_json(settings.reports / "retrieval.json", results)
+
+
+# PyTorch and PEFT are imported inside the commands that need them, so the others start quickly.
+
+
+@main.command("train")
+@click.option("--seed", type=click.Choice(SEEDS), help="Train one seed. Default: all five.")
+def train(seed: int | None) -> None:
+    """Train the LoRA adapter, one run per seed."""
+    from . import training
+
+    settings = Settings.load()
+    for current in (seed,) if seed else SEEDS:
+        click.echo(f"\nSeed {current}")
+        summary = training.train_adapter(settings, current, log=click.echo)
+        click.echo(f"  {summary.training_seconds:.1f} s on {summary.device}")
+        click.echo(f"  Saved artifacts/adapters/seed-{current}")
+
+    missing = [s for s in SEEDS if not training.summary_path(settings, s).exists()]
+    if missing:
+        click.echo(f"\nNo loss plot yet: seeds {missing} are not trained")
+        return
+    losses = {s: training.load_summary(settings, s).loss_per_epoch for s in SEEDS}
+    settings.training_reports.mkdir(parents=True, exist_ok=True)
+    plots.plot_losses(losses, settings.training_reports / "loss.png")
+    click.echo("\nSaved reports/milestone2/loss.png")
+
+
+@main.command("adapter-info")
+@click.option("--seed", type=click.Choice(SEEDS), required=True)
+def adapter_info(seed: int) -> None:
+    """Print the training summary of one adapter, without the loss of every step."""
+    from . import training
+
+    summary = training.load_summary(Settings.load(), seed)
+    click.echo(summary.model_dump_json(indent=2, exclude={"loss_per_step"}))
+
+
+@main.command("reload-check")
+@click.option("--seed", type=click.Choice(SEEDS), required=True)
+def reload_check(seed: int) -> None:
+    """Reload one adapter, compare its loss with training, and answer a training question."""
+    from . import generation
+
+    result = generation.reload_check(Settings.load(), seed)
+    click.echo(f"Seed {seed}, training example {result.example_id}")
+    click.echo(f"Question:        {result.question}")
+    click.echo(f"Training answer: {result.expected}")
+    click.echo(f"Model answer:    {result.answer}")
+    click.echo(f"Ended by itself: {'yes' if result.finished else 'no, stopped at the token limit'}")
+    click.echo(
+        f"Loss:            {result.loss_saved:.4f} after training, {result.loss_reloaded:.4f} reloaded, "
+        f"{result.loss_base:.4f} without the adapter"
+    )
+    click.echo(f"Reload:          {'OK' if result.matches else 'FAILED'}")
+    if not result.matches:
+        raise click.exceptions.Exit(1)
