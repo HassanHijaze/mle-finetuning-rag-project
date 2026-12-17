@@ -1,0 +1,135 @@
+{
+  "description": "10 everyday instructions unrelated to Northstar, for the capability regression check. Fixed before any run.",
+  "how_to_run": "Send only the instruction as the user message through the model's chat template. No system message of our own, no evidence, greedy decoding, at most 80 new tokens.",
+  "matching": "Except for contains_exact_case, lower-case the answer and collapse whitespace first. Words match as whole words.",
+  "check_types": {
+    "contains_any": "passes if at least one of the words appears",
+    "contains_exact_case": "passes if the text appears with exactly this upper and lower case",
+    "starts_with": "passes if the first word is this word, ignoring punctuation",
+    "in_order": "passes if all words appear, in this order",
+    "count_from_list": "passes if the number of different listed words that appear is between min and max",
+    "one_sentence_with_any": "passes if at least one of the words appears and the answer has exactly one sentence; a sentence ends with . ! or ? followed by a space or the end"
+  },
+  "items": [
+    {
+      "id": "general-list-colours",
+      "instruction": "List 3 colours.",
+      "check": {
+        "type": "count_from_list",
+        "words": [
+          "red",
+          "orange",
+          "yellow",
+          "green",
+          "blue",
+          "purple",
+          "violet",
+          "indigo",
+          "pink",
+          "brown",
+          "black",
+          "white",
+          "grey",
+          "gray",
+          "turquoise",
+          "gold",
+          "silver"
+        ],
+        "min": 3,
+        "max": 3
+      }
+    },
+    {
+      "id": "general-capital-france",
+      "instruction": "What is the capital of France?",
+      "check": {
+        "type": "contains_any",
+        "words": [
+          "paris"
+        ]
+      }
+    },
+    {
+      "id": "general-add-numbers",
+      "instruction": "What is 2 + 3?",
+      "check": {
+        "type": "contains_any",
+        "words": [
+          "5",
+          "five"
+        ]
+      }
+    },
+    {
+      "id": "general-capital-letters",
+      "instruction": "Write the word hello in capital letters.",
+      "check": {
+        "type": "contains_exact_case",
+        "text": "HELLO"
+      }
+    },
+    {
+      "id": "general-day-after-monday",
+      "instruction": "Which day comes after Monday?",
+      "check": {
+        "type": "contains_any",
+        "words": [
+          "tuesday"
+        ]
+      }
+    },
+    {
+      "id": "general-ice-cold",
+      "instruction": "Is ice cold? Answer yes or no.",
+      "check": {
+        "type": "starts_with",
+        "word": "yes"
+      }
+    },
+    {
+      "id": "general-dog-sentence",
+      "instruction": "Write one sentence about a dog.",
+      "check": {
+        "type": "one_sentence_with_any",
+        "words": [
+          "dog",
+          "dogs"
+        ]
+      }
+    },
+    {
+      "id": "general-count-to-five",
+      "instruction": "Count from 1 to 5.",
+      "check": {
+        "type": "in_order",
+        "words": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5"
+        ]
+      }
+    },
+    {
+      "id": "general-spanish-thanks",
+      "instruction": "How do you say \"thank you\" in Spanish?",
+      "check": {
+        "type": "contains_any",
+        "words": [
+          "gracias"
+        ]
+      }
+    },
+    {
+      "id": "general-opposite-hot",
+      "instruction": "What is the opposite of hot?",
+      "check": {
+        "type": "contains_any",
+        "words": [
+          "cold"
+        ]
+      }
+    }
+  ]
+}
